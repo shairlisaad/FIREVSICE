@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Creative Studio Intake — Staff Login</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#002113",
+            "on-tertiary-container": "#3e2400",
+            "on-primary-fixed": "#07006c",
+            "primary-container": "#8083ff",
+            "inverse-on-surface": "#2e3037",
+            "on-primary": "#1000a9",
+            "on-surface-variant": "#c7c4d7",
+            "primary-fixed-dim": "#c0c1ff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-container-high": "#282a30",
+            "on-secondary-container": "#00311f",
+            "on-error": "#690005",
+            "error": "#ffb4ab",
+            "inverse-primary": "#494bd6",
+            "surface-container-lowest": "#0c0e14",
+            "secondary-container": "#00a572",
+            "on-secondary-fixed-variant": "#005236",
+            "surface-container": "#1e1f26",
+            "secondary-fixed": "#6ffbbe",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface": "#111319",
+            "on-tertiary": "#472a00",
+            "outline": "#908fa0",
+            "surface-tint": "#c0c1ff",
+            "surface-dim": "#111319",
+            "secondary": "#4edea3",
+            "surface-bright": "#373940",
+            "tertiary": "#ffb95f",
+            "primary": "#c0c1ff",
+            "secondary-fixed-dim": "#4edea3",
+            "outline-variant": "#464554",
+            "tertiary-fixed": "#ffddb8",
+            "primary-fixed": "#e1e0ff",
+            "inverse-surface": "#e2e2eb",
+            "background": "#111319",
+            "on-primary-container": "#0d0096",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#2a1700",
+            "on-background": "#e2e2eb",
+            "tertiary-container": "#ca8100",
+            "error-container": "#93000a",
+            "surface-variant": "#33343b",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "on-secondary": "#003824",
+            "on-surface": "#e2e2eb",
+            "surface-container-highest": "#33343b",
+            "surface-container-low": "#191b22"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .studio-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(70, 69, 84, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(70, 69, 84, 0.16) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex flex-col justify-center items-center p-4 sm:p-8 studio-grid-bg relative overflow-hidden antialiased">
+<div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-surface-container-lowest/40 to-surface-container-lowest"></div>
+<main class="relative z-10 w-full max-w-md">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 sm:p-8">
+<div class="flex flex-col items-center text-center mb-8">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">movie_edit</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Creative Studio Intake</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">
+          Internal broadcast &amp; media production request portal
+        </p>
+</div>
+<form class="space-y-5" id="loginForm" onsubmit="handleLogin(event)">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="staffEmail">
+            Staff Email
+          </label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-lg pointer-events-none">mail</span>
+<input autocomplete="email" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-4 py-2.5 font-body-md text-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-inverse-primary focus:border-inverse-primary transition-colors duration-200" id="staffEmail" name="email" required="" type="email" value="amirul.hakim@mediacorp.com.my"/>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="staffPassword">
+              Password
+            </label>
+<a class="font-label-sm text-label-sm text-primary hover:text-primary-fixed transition-colors duration-200" href="#">
+              Forgot password?
+            </a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-lg pointer-events-none">lock</span>
+<input autocomplete="current-password" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-11 py-2.5 font-body-md text-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-inverse-primary focus:border-inverse-primary transition-colors duration-200" id="staffPassword" name="password" required="" type="password" value="StudioPass2025!"/>
+<button aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors duration-200 p-1 rounded" id="togglePassword" type="button">
+<span class="material-symbols-outlined text-lg" id="visibilityIcon">visibility</span>
+</button>
+</div>
+</div>
+<div class="pt-2">
+<button class="w-full bg-inverse-primary hover:bg-primary-container text-on-surface font-label-lg text-label-lg py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface-container-low" type="submit">
+<span>Sign In to Studio Portal</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</form>
+<div class="mt-6 pt-5 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Studio Network Online</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Mediacorp Internal</span>
+</div>
+</div>
+</main>
+<script>
+    const toggleBtn = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('staffPassword');
+    const visibilityIcon = document.getElementById('visibilityIcon');
+
+    toggleBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.getAttribute('type') === 'password';
+      passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+      visibilityIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+    });
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const submitBtn = event.target.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="material-symbols-outlined text-lg animate-spin">progress_activity</span><span>Signing In...</span>';
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Sign In to Studio Portal</span><span class="material-symbols-outlined text-lg">arrow_forward</span>';
+      }, 1200);
+    }
+  </script>
+</body></html>

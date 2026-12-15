@@ -1,0 +1,6 @@
+{
+  "name": "Creative Studio Intake",
+  "description": "Internal broadcast and media production request portal for scoping creative units, asset readiness, and smart delivery timelines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

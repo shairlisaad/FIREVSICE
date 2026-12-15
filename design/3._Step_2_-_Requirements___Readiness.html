@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Step 2: Requirements &amp; Readiness — Creative Studio Intake</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#002113",
+            "on-tertiary-container": "#3e2400",
+            "on-primary-fixed": "#07006c",
+            "primary-container": "#8083ff",
+            "inverse-on-surface": "#2e3037",
+            "on-primary": "#1000a9",
+            "on-surface-variant": "#c7c4d7",
+            "primary-fixed-dim": "#c0c1ff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-container-high": "#282a30",
+            "on-secondary-container": "#00311f",
+            "on-error": "#690005",
+            "error": "#ffb4ab",
+            "inverse-primary": "#494bd6",
+            "surface-container-lowest": "#0c0e14",
+            "secondary-container": "#00a572",
+            "on-secondary-fixed-variant": "#005236",
+            "surface-container": "#1e1f26",
+            "secondary-fixed": "#6ffbbe",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface": "#111319",
+            "on-tertiary": "#472a00",
+            "outline": "#908fa0",
+            "surface-tint": "#c0c1ff",
+            "surface-dim": "#111319",
+            "secondary": "#4edea3",
+            "surface-bright": "#373940",
+            "tertiary": "#ffb95f",
+            "primary": "#c0c1ff",
+            "secondary-fixed-dim": "#4edea3",
+            "outline-variant": "#464554",
+            "tertiary-fixed": "#ffddb8",
+            "primary-fixed": "#e1e0ff",
+            "inverse-surface": "#e2e2eb",
+            "background": "#111319",
+            "on-primary-container": "#0d0096",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#2a1700",
+            "on-background": "#e2e2eb",
+            "tertiary-container": "#ca8100",
+            "error-container": "#93000a",
+            "surface-variant": "#33343b",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "on-secondary": "#003824",
+            "on-surface": "#e2e2eb",
+            "surface-container-highest": "#33343b",
+            "surface-container-low": "#191b22"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-surface-container-low dark:bg-surface-container-low border-b border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 border border-primary/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">movie_edit</span>
+</div>
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight">Creative Studio Intake</span>
+</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-primary dark:text-primary font-label-lg text-label-lg border-b-2 border-primary dark:border-primary pb-1 transition-colors duration-200" href="#">New Request</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-high px-2.5 py-1 rounded-lg transition-colors duration-200" href="#">My Requests</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<span class="hidden sm:inline-block font-label-md text-label-md text-on-surface-variant">Amirul Hakim • Drama &amp; Programming</span>
+<img alt="Amirul Hakim profile avatar" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-alt="Portrait headshot of a Southeast Asian male broadcast producer in his early thirties wearing a smart-casual dark charcoal blazer over a crew-neck shirt, set against a softly blurred modern dark-slate studio edit bay with subtle indigo ambient rim lighting, crisp corporate editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlY1RtvYFYltDyitb6NiWQ4cbjImThIEnl2lty3VMjrB2w8lldAG_r3ZILxajCWoJ_N90Gj4GJ-VrxN94CkwmqnrQA247_ZiJCD3BolSuUqZb31fEpNJhQUQa7kMnR9NQ2XtgvqNcTd7RQJlpyI8gdwM3sZKT75kvf5kDwpv1LI28StugQv7XGjy87macM6iJkmVbqwLknpjFJzsUVft7MG50jjigPMujguqyMTznS"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-32">
+<!-- Horizontal 4-Step Progress Stepper -->
+<section aria-label="Intake Progress" class="mb-8">
+<!-- Desktop Stepper -->
+<div class="hidden md:flex items-center justify-between bg-surface-container-low border border-outline-variant rounded-xl px-6 py-4">
+<!-- Step 1: Completed -->
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded-full bg-secondary/15 border border-secondary text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-secondary">COMPLETED</p>
+<p class="font-label-lg text-label-lg text-on-surface">1. Project &amp; Units</p>
+</div>
+</div>
+<div class="flex-1 h-px bg-secondary/40 mx-4"></div>
+<!-- Step 2: Active -->
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-md text-label-md font-bold ring-4 ring-primary/20">
+            2
+          </div>
+<div>
+<p class="font-label-sm text-label-sm text-primary">IN PROGRESS</p>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">2. Requirements &amp; Readiness</p>
+</div>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-4"></div>
+<!-- Step 3: Upcoming -->
+<div class="flex items-center gap-3 opacity-60">
+<div class="w-7 h-7 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center font-label-md text-label-md">
+            3
+          </div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">UPCOMING</p>
+<p class="font-label-lg text-label-lg text-on-surface-variant">3. Timeline &amp; Review</p>
+</div>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-4"></div>
+<!-- Step 4: Upcoming -->
+<div class="flex items-center gap-3 opacity-60">
+<div class="w-7 h-7 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant flex items-center justify-center font-label-md text-label-md">
+            4
+          </div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">UPCOMING</p>
+<p class="font-label-lg text-label-lg text-on-surface-variant">4. Confirmation</p>
+</div>
+</div>
+</div>
+<!-- Mobile Compact Stepper -->
+<div class="md:hidden bg-surface-container-low border border-outline-variant rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-primary">STEP 2 OF 4</span>
+<span class="font-label-md text-label-md text-on-surface-variant">50% Complete</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface mb-3">2. Requirements &amp; Readiness</p>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-1/2 h-full bg-primary-container rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Page Header -->
+<div class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Project Requirements &amp; Asset Readiness</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+        Provide your programme details, confirm asset availability, and specify deliverables for each selected creative unit. Realistic lead times update automatically.
+      </p>
+</div>
+<!-- Two-Column Desktop Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Form (8 cols) -->
+<div class="lg:col-span-8 space-y-6">
+<!-- 1) Project Title & Programme Synopsis -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex items-center gap-2.5 pb-3 border-b border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">1. Project Identity &amp; Synopsis</h2>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="project-title">
+              Project Title <span class="text-error">*</span>
+</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="project-title" type="text" value="Jejak Rindu — Ramadan Primetime Drama Launch"/>
+</div>
+<div>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="synopsis">
+                Programme / Drama Synopsis
+              </label>
+<label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+<input class="sr-only peer" id="synopsis-toggle" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-high border border-outline-variant rounded-full peer peer-checked:bg-primary-container peer-checked:border-primary-container relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-surface after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:after:translate-x-4"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">Synopsis Not Ready Yet</span>
+</label>
+</div>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="synopsis" placeholder="Briefly describe the storyline, key cast, emotional tone, and target Ramadan primetime audience..." rows="3">A poignant 28-episode Ramadan family drama set in a coastal Terengganu boatyard, following an estranged son who returns home to save his late father's legacy.</textarea>
+</div>
+</section>
+<!-- 2) Production Readiness Segmented Toggles -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex items-center gap-2.5 pb-3 border-b border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">fact_check</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">2. Production Readiness</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Shooting Involved? -->
+<div>
+<p class="font-label-lg text-label-lg text-on-surface mb-2.5">Shooting Involved?</p>
+<div aria-label="Shooting Involved" class="grid grid-cols-2 gap-2 p-1 bg-surface-container-lowest border border-outline-variant rounded-lg" role="group">
+<button class="toggle-btn py-2 px-3 rounded-md font-label-lg text-label-lg bg-primary-container text-on-primary-container font-semibold transition-all" data-toggle-group="shooting" type="button">
+                  Yes
+                </button>
+<button class="toggle-btn py-2 px-3 rounded-md font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all" data-toggle-group="shooting" type="button">
+                  No
+                </button>
+</div>
+</div>
+<!-- Raw Footage Availability -->
+<div>
+<p class="font-label-lg text-label-lg text-on-surface mb-2.5">Raw Footage Availability</p>
+<div aria-label="Raw Footage Availability" class="grid grid-cols-3 gap-1.5 p-1 bg-surface-container-lowest border border-outline-variant rounded-lg" role="group">
+<button class="toggle-btn py-2 px-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-toggle-group="footage" type="button">
+                  Available Now
+                </button>
+<button class="toggle-btn py-2 px-2 rounded-md font-label-md text-label-md bg-primary-container text-on-primary-container font-semibold transition-all" data-toggle-group="footage" type="button">
+                  Available by Date
+                </button>
+<button class="toggle-btn py-2 px-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-toggle-group="footage" type="button">
+                  N/A
+                </button>
+</div>
+</div>
+</div>
+<!-- Materials & Key Visual (KV) Availability -->
+<div>
+<div class="flex items-center justify-between mb-2.5">
+<p class="font-label-lg text-label-lg text-on-surface">Materials &amp; Key Visual (KV) Availability</p>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                +2 working days lead time
+              </span>
+</div>
+<div aria-label="Materials and Key Visual Availability" class="grid grid-cols-3 gap-2 p-1 bg-surface-container-lowest border border-outline-variant rounded-lg" role="group">
+<button class="toggle-btn py-2 px-3 rounded-md font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all" data-toggle-group="kv" type="button">
+                Ready
+              </button>
+<button class="toggle-btn py-2 px-3 rounded-md font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all" data-toggle-group="kv" type="button">
+                Partial
+              </button>
+<button class="toggle-btn py-2 px-3 rounded-md font-label-lg text-label-lg bg-primary-container text-on-primary-container font-semibold transition-all" data-toggle-group="kv" type="button">
+                Not Available
+              </button>
+</div>
+</div>
+</section>
+<!-- 3) Conditional Unit Cards -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">3. Selected Creative Unit Specifications</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">3 Units Active</span>
+</div>
+<!-- Card A: OAP & Radio Ad -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">OAP &amp; Radio Ad</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">On-air promos, radio spots, and promo editing resources</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">UNIT 01</span>
+</div>
+<!-- Deliverable Checkboxes -->
+<div>
+<p class="font-label-lg text-label-lg text-on-surface mb-3">Required Deliverables</p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<label class="flex items-center gap-3 p-3 rounded-lg bg-surface-container border border-primary/50 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">30s On-Air Promo</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg bg-surface-container border border-primary/50 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">30s Radio Spot</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-lowest border border-outline-variant cursor-pointer hover:border-outline">
+<input class="w-4 h-4 rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant">15s Teaser Cut</span>
+</label>
+</div>
+</div>
+<!-- Promo Editor Resource Selector -->
+<div>
+<p class="font-label-lg text-label-lg text-on-surface mb-3">Promo Editor Resource</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<label class="flex items-start gap-3 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant cursor-pointer hover:border-outline transition-colors">
+<input class="mt-1 w-4 h-4 bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary-container" name="promo-editor" type="radio" value="in-house"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">In-House Editor</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Standard internal edit bay queue</p>
+</div>
+</label>
+<label class="flex items-start justify-between gap-3 p-4 rounded-xl bg-surface-container border border-primary-container cursor-pointer">
+<div class="flex items-start gap-3">
+<input checked="" class="mt-1 w-4 h-4 bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary-container" name="promo-editor" type="radio" value="vendor"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">Vendor - Promo Editor</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">External post-house specialist</p>
+</div>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm">
+                    +3 working days
+                  </span>
+</label>
+</div>
+</div>
+</div>
+<!-- Card B: Audio Requirements -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Audio Requirements</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Music licensing, custom scoring, and voice-over budget</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">UNIT 02</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<label class="flex items-start gap-3 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant cursor-pointer hover:border-outline transition-colors">
+<input class="mt-1 w-4 h-4 bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary-container" name="audio-source" type="radio" value="library"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Music from Library</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pre-cleared studio stock catalogue</p>
+</div>
+</label>
+<label class="flex items-start gap-3 p-4 rounded-xl bg-surface-container border border-primary-container cursor-pointer">
+<input checked="" class="mt-1 w-4 h-4 bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary-container" name="audio-source" type="radio" value="budget"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold">Budget Allocation for Music</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Custom composition or commercial license</p>
+</div>
+</label>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="music-budget">
+                Allocated Music Budget
+              </label>
+<div class="relative max-w-xs">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="music-budget" type="text" value="RM 3,500"/>
+</div>
+</div>
+</div>
+<!-- Card C: Set Design -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">architecture</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Set Design</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Physical staging, moodboards, and prop direction</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">UNIT 03</span>
+</div>
+<!-- Reference File Upload Dropzone -->
+<div>
+<p class="font-label-lg text-label-lg text-on-surface mb-2">Reference Moodboard / Floorplan</p>
+<div class="border border-dashed border-outline-variant rounded-xl p-4 bg-surface-container-lowest">
+<div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-surface-container border border-outline-variant">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">coastal_boatyard_moodboard.pdf</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">4.2 MB • Uploaded just now</p>
+</div>
+</div>
+<button aria-label="Remove file" class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="mt-3 flex items-center justify-center">
+<button class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary hover:underline" type="button">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+                    Upload additional reference
+                  </button>
+</div>
+</div>
+</div>
+<!-- Notes Field -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="set-notes">
+                Set Design Notes
+              </label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="set-notes" placeholder="Specify key props, lighting mood, or studio bay dimensions..." rows="2">Weathered timber textures, warm tungsten lantern accents, and traditional Terengganu boatbuilding tools for promo shoot.</textarea>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Live Requirement Summary Sidebar (4 cols) -->
+<aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Live Requirement Summary</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-sm text-label-sm">LIVE</span>
+</div>
+<!-- Selected Units -->
+<div class="space-y-3">
+<p class="font-label-sm text-label-sm text-on-surface-variant">SELECTED UNITS (3)</p>
+<div class="divide-y divide-outline-variant border border-outline-variant rounded-lg bg-surface-container-lowest">
+<div class="p-3 flex items-center justify-between gap-2">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">OAP &amp; Radio Ad</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">30s Promo, 30s Radio</p>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm">Scoped</span>
+</div>
+<div class="p-3 flex items-center justify-between gap-2">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Audio Requirements</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Budget: RM 3,500</p>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm">Scoped</span>
+</div>
+<div class="p-3 flex items-center justify-between gap-2">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Set Design</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1 Moodboard PDF</p>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm">Scoped</span>
+</div>
+</div>
+</div>
+<!-- Readiness Impacts -->
+<div class="space-y-3">
+<p class="font-label-sm text-label-sm text-on-surface-variant">READINESS &amp; RESOURCE IMPACTS</p>
+<ul class="space-y-2.5">
+<li class="flex items-center justify-between gap-2 text-body-sm font-body-sm">
+<span class="text-on-surface-variant">KV Not Available</span>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm">+2 working days</span>
+</li>
+<li class="flex items-center justify-between gap-2 text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Vendor - Promo Editor</span>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm">+3 working days</span>
+</li>
+<li class="flex items-center justify-between gap-2 text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Shooting Involved</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">Shoot Window Req.</span>
+</li>
+</ul>
+</div>
+<!-- Total Estimate Box -->
+<div class="p-4 rounded-xl bg-surface-container border border-outline-variant flex items-center justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">EST. LEAD TIME</p>
+<p class="font-headline-md text-headline-md text-on-surface">8–10 Working Days</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[28px]">event_upcoming</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Sticky Bottom Glassmorphic Action Bar -->
+<footer class="fixed bottom-0 inset-x-0 z-40 bg-surface-container-low/80 backdrop-blur-md border-t border-outline-variant">
+<div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<button class="px-4 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+          Back
+        </button>
+<button class="hidden sm:inline-flex px-4 py-2.5 rounded-lg border border-outline-variant bg-surface-container text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" type="button">
+          Save Draft
+        </button>
+</div>
+<div class="flex items-center gap-4 ml-auto">
+<div class="hidden md:block text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant">LIVE ESTIMATE</p>
+<p class="font-label-lg text-label-lg text-on-surface">8–10 Working Days • RM 3,500</p>
+</div>
+<button class="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold hover:bg-primary transition-colors" type="button">
+<span>Calculate Realistic Timeline</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</footer>
+<script>
+    // Interactive segmented toggles
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.toggleGroup;
+        document.querySelectorAll(`.toggle-btn[data-toggle-group="${group}"]`).forEach(sibling => {
+          sibling.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+          sibling.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Synopsis Not Ready Yet toggle
+    const synopsisToggle = document.getElementById('synopsis-toggle');
+    const synopsisArea = document.getElementById('synopsis');
+    synopsisToggle.addEventListener('change', () => {
+      if (synopsisToggle.checked) {
+        synopsisArea.disabled = true;
+        synopsisArea.classList.add('opacity-50');
+      } else {
+        synopsisArea.disabled = false;
+        synopsisArea.classList.remove('opacity-50');
+      }
+    });
+  </script>
+</body></html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Creative Studio Intake — Step 1: Select Creative Units</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#002113",
+            "on-tertiary-container": "#3e2400",
+            "on-primary-fixed": "#07006c",
+            "primary-container": "#8083ff",
+            "inverse-on-surface": "#2e3037",
+            "on-primary": "#1000a9",
+            "on-surface-variant": "#c7c4d7",
+            "primary-fixed-dim": "#c0c1ff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-container-high": "#282a30",
+            "on-secondary-container": "#00311f",
+            "on-error": "#690005",
+            "error": "#ffb4ab",
+            "inverse-primary": "#494bd6",
+            "surface-container-lowest": "#0c0e14",
+            "secondary-container": "#00a572",
+            "on-secondary-fixed-variant": "#005236",
+            "surface-container": "#1e1f26",
+            "secondary-fixed": "#6ffbbe",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface": "#111319",
+            "on-tertiary": "#472a00",
+            "outline": "#908fa0",
+            "surface-tint": "#c0c1ff",
+            "surface-dim": "#111319",
+            "secondary": "#4edea3",
+            "surface-bright": "#373940",
+            "tertiary": "#ffb95f",
+            "primary": "#c0c1ff",
+            "secondary-fixed-dim": "#4edea3",
+            "outline-variant": "#464554",
+            "tertiary-fixed": "#ffddb8",
+            "primary-fixed": "#e1e0ff",
+            "inverse-surface": "#e2e2eb",
+            "background": "#111319",
+            "on-primary-container": "#0d0096",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#2a1700",
+            "on-background": "#e2e2eb",
+            "tertiary-container": "#ca8100",
+            "error-container": "#93000a",
+            "surface-variant": "#33343b",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "on-secondary": "#003824",
+            "on-surface": "#e2e2eb",
+            "surface-container-highest": "#33343b",
+            "surface-container-low": "#191b22"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col pb-28">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-low dark:bg-surface-container-low border-b border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-4">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">auto_awesome_mosaic</span>
+</div>
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface tracking-tight">Creative Studio Intake</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+<a class="text-primary dark:text-primary font-label-lg text-label-lg border-b-2 border-primary dark:border-primary pb-1 transition-colors duration-200" href="#">New Request</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface dark:hover:text-on-surface pb-1 transition-colors duration-200" href="#">My Requests</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2.5 bg-surface-container border border-outline-variant rounded-full pl-1.5 pr-3.5 py-1">
+<img alt="Amirul Hakim profile avatar" class="w-7 h-7 rounded-full object-cover border border-outline-variant" data-alt="A studio-lit portrait of Amirul Hakim, a broadcast producer in his early 30s wearing smart casual dark attire, set against a dark slate studio backdrop with subtle electric indigo rim lighting in a modern corporate creative studio aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeHXmmzkHizQLGrX8iFoEN9274DU2wz6dxr5r-36jd5PgPqDDB4EuFtIKH566SUrdNMRXPF_utJ4TS3l5Xqw6X_wJNejz7ZM2q0NoBh3158bvbco9UIeJN4mJROW8lAfbPcEHsL-sqXSSte_XqFt1JjX9q2ouClWbsTlmFDSRHdcVbHkwe4eQZHtB-3ghqjtuT8GlnT9FuC5_MHUfalnphaw21-DLiTZeqoS1ymx2T"/>
+<span class="hidden sm:inline font-label-md text-label-md text-on-surface">Amirul Hakim • Drama &amp; Programming</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 pt-8 md:pt-10">
+<!-- 4-Step Progress Stepper -->
+<section aria-label="Intake Progress" class="mb-8 md:mb-10">
+<!-- Desktop Stepper -->
+<div class="hidden md:flex items-center justify-between bg-surface-container-low border border-outline-variant rounded-xl px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold flex items-center justify-center shadow-[0_0_12px_rgba(128,131,255,0.45)]">1</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">1. Select Units</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-4"></div>
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md flex items-center justify-center">2</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">2. Requirements &amp; Readiness</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-4"></div>
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md flex items-center justify-center">3</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">3. Smart Timeline</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-4"></div>
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md flex items-center justify-center">4</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">4. Review &amp; Submit</span>
+</div>
+</div>
+<!-- Mobile Stepper -->
+<div class="md:hidden bg-surface-container-low border border-outline-variant rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">1. Select Units</span>
+<span class="font-label-sm text-label-sm text-primary">Step 1 of 4</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-1/4 h-full bg-primary-container rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Page Header -->
+<div class="mb-8">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Select Creative Units</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Choose all production units required for this campaign. Your base lead time is calculated automatically from the longest selected unit.</p>
+</div>
+<!-- 3x2 Multi-Select Cards Grid -->
+<section aria-label="Creative Units" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="units-grid">
+<!-- Card 1: Creative Copywriting (Unselected) -->
+<button class="unit-card group text-left bg-surface-container-low border border-outline-variant rounded-xl p-space-lg transition-all duration-200 hover:bg-surface-container flex flex-col justify-between gap-5" data-days="2" data-selected="false" data-unit="Creative Copywriting" type="button">
+<div class="flex items-start justify-between gap-4">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant group-hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">edit_note</span>
+</div>
+<div class="unit-check w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center text-transparent transition-all">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1.5">Creative Copywriting</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Scripts, taglines, promoVO copy, and bilingual campaign messaging.</p>
+</div>
+<div class="pt-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+            +2 working days
+          </span>
+</div>
+</button>
+<!-- Card 2: Graphic Design (SELECTED) -->
+<button class="unit-card group text-left bg-surface-container border border-primary-container ring-1 ring-primary-container/50 shadow-[0_0_24px_rgba(128,131,255,0.14)] rounded-xl p-space-lg transition-all duration-200 flex flex-col justify-between gap-5" data-days="3" data-selected="true" data-unit="Graphic Design" type="button">
+<div class="flex items-start justify-between gap-4">
+<div class="w-11 h-11 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<div class="unit-check w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1.5">Graphic Design</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Key art, social toolkits, lower-thirds, and broadcast title cards.</p>
+</div>
+<div class="pt-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/15 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+            +3 working days
+          </span>
+</div>
+</button>
+<!-- Card 3: Motion Design (Unselected) -->
+<button class="unit-card group text-left bg-surface-container-low border border-outline-variant rounded-xl p-space-lg transition-all duration-200 hover:bg-surface-container flex flex-col justify-between gap-5" data-days="4" data-selected="false" data-unit="Motion Design" type="button">
+<div class="flex items-start justify-between gap-4">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant group-hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">animation</span>
+</div>
+<div class="unit-check w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center text-transparent transition-all">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1.5">Motion Design</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Animated bumpers, 3D title sequences, and dynamic end-boards.</p>
+</div>
+<div class="pt-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+            +4 working days
+          </span>
+</div>
+</button>
+<!-- Card 4: OAP & Radio Ad (SELECTED) -->
+<button class="unit-card group text-left bg-surface-container border border-primary-container ring-1 ring-primary-container/50 shadow-[0_0_24px_rgba(128,131,255,0.14)] rounded-xl p-space-lg transition-all duration-200 flex flex-col justify-between gap-5" data-days="5" data-selected="true" data-unit="OAP &amp; Radio Ad" type="button">
+<div class="flex items-start justify-between gap-4">
+<div class="w-11 h-11 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">podcasts</span>
+</div>
+<div class="unit-check w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1.5">OAP &amp; Radio Ad</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">On-air promos, 30s/60s broadcast trailers, and radio spot cuts.</p>
+</div>
+<div class="pt-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/15 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+            +5 working days
+          </span>
+</div>
+</button>
+<!-- Card 5: Audio Requirements (SELECTED) -->
+<button class="unit-card group text-left bg-surface-container border border-primary-container ring-1 ring-primary-container/50 shadow-[0_0_24px_rgba(128,131,255,0.14)] rounded-xl p-space-lg transition-all duration-200 flex flex-col justify-between gap-5" data-days="2" data-selected="true" data-unit="Audio Requirements" type="button">
+<div class="flex items-start justify-between gap-4">
+<div class="w-11 h-11 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">graphic_eq</span>
+</div>
+<div class="unit-check w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1.5">Audio Requirements</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Voice-over recording, SFX layering, and broadcast loudness mastering.</p>
+</div>
+<div class="pt-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/15 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+            +2 working days
+          </span>
+</div>
+</button>
+<!-- Card 6: Set Design (SELECTED) -->
+<button class="unit-card group text-left bg-surface-container border border-primary-container ring-1 ring-primary-container/50 shadow-[0_0_24px_rgba(128,131,255,0.14)] rounded-xl p-space-lg transition-all duration-200 flex flex-col justify-between gap-5" data-days="7" data-selected="true" data-unit="Set Design" type="button">
+<div class="flex items-start justify-between gap-4">
+<div class="w-11 h-11 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">weekend</span>
+</div>
+<div class="unit-check w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1.5">Set Design</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Studio stage build, props sourcing, and lighting backdrop setup.</p>
+</div>
+<div class="pt-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/15 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+            +7 working days
+          </span>
+</div>
+</button>
+</section>
+</main>
+<!-- Sticky Bottom Glassmorphic Action Bar -->
+<footer class="fixed bottom-0 inset-x-0 z-40 bg-surface-container-low/80 backdrop-blur-md border-t border-outline-variant">
+<div class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<p class="font-label-lg text-label-lg text-on-surface" id="estimate-text">
+          4 Units Selected • Base Lead Time: 7 Working Days
+        </p>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+          Save Draft
+        </button>
+<button class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg font-semibold transition-colors" id="continue-btn" type="button">
+<span>Continue to Requirements</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</footer>
+<script>
+    (function () {
+      const cards = document.querySelectorAll('.unit-card');
+      const estimateText = document.getElementById('estimate-text');
+      const continueBtn = document.getElementById('continue-btn');
+
+      function updateEstimate() {
+        let count = 0;
+        let maxDays = 0;
+        cards.forEach((card) => {
+          if (card.dataset.selected === 'true') {
+            count++;
+            const days = parseInt(card.dataset.days, 10) || 0;
+            if (days > maxDays) maxDays = days;
+          }
+        });
+        const unitLabel = count === 1 ? 'Unit' : 'Units';
+        const dayLabel = maxDays === 1 ? 'Working Day' : 'Working Days';
+        estimateText.textContent = `${count} ${unitLabel} Selected • Base Lead Time: ${maxDays} ${dayLabel}`;
+        continueBtn.disabled = count === 0;
+        continueBtn.classList.toggle('opacity-50', count === 0);
+        continueBtn.classList.toggle('cursor-not-allowed', count === 0);
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const isSelected = card.dataset.selected === 'true';
+          const nextState = !isSelected;
+          card.dataset.selected = String(nextState);
+
+          const check = card.querySelector('.unit-check');
+          const iconBox = card.querySelector('div > div:first-child');
+          const badge = card.querySelector('span.inline-flex');
+
+          if (nextState) {
+            card.classList.remove('bg-surface-container-low', 'border-outline-variant', 'hover:bg-surface-container');
+            card.classList.add('bg-surface-container', 'border-primary-container', 'ring-1', 'ring-primary-container/50', 'shadow-[0_0_24px_rgba(128,131,255,0.14)]');
+            check.classList.remove('border', 'border-outline-variant', 'text-transparent');
+            check.classList.add('bg-primary-container', 'text-on-primary-container');
+            iconBox.classList.remove('bg-surface-container-high', 'border-outline-variant', 'text-on-surface-variant');
+            iconBox.classList.add('bg-primary-container/20', 'border-primary-container/40', 'text-primary');
+            badge.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+            badge.classList.add('bg-primary-container/15', 'text-primary');
+          } else {
+            card.classList.add('bg-surface-container-low', 'border-outline-variant', 'hover:bg-surface-container');
+            card.classList.remove('bg-surface-container', 'border-primary-container', 'ring-1', 'ring-primary-container/50', 'shadow-[0_0_24px_rgba(128,131,255,0.14)]');
+            check.classList.add('border', 'border-outline-variant', 'text-transparent');
+            check.classList.remove('bg-primary-container', 'text-on-primary-container');
+            iconBox.classList.add('bg-surface-container-high', 'border-outline-variant', 'text-on-surface-variant');
+            iconBox.classList.remove('bg-primary-container/20', 'border-primary-container/40', 'text-primary');
+            badge.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+            badge.classList.remove('bg-primary-container/15', 'text-primary');
+          }
+
+          updateEstimate();
+        });
+      });
+    })();
+  </script>
+</body></html>

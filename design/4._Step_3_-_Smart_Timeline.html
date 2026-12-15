@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Step 3 - Smart Timeline &amp; Lead Time Breakdown | Creative Studio Intake</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#002113",
+            "on-tertiary-container": "#3e2400",
+            "on-primary-fixed": "#07006c",
+            "primary-container": "#8083ff",
+            "inverse-on-surface": "#2e3037",
+            "on-primary": "#1000a9",
+            "on-surface-variant": "#c7c4d7",
+            "primary-fixed-dim": "#c0c1ff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-container-high": "#282a30",
+            "on-secondary-container": "#00311f",
+            "on-error": "#690005",
+            "error": "#ffb4ab",
+            "inverse-primary": "#494bd6",
+            "surface-container-lowest": "#0c0e14",
+            "secondary-container": "#00a572",
+            "on-secondary-fixed-variant": "#005236",
+            "surface-container": "#1e1f26",
+            "secondary-fixed": "#6ffbbe",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface": "#111319",
+            "on-tertiary": "#472a00",
+            "outline": "#908fa0",
+            "surface-tint": "#c0c1ff",
+            "surface-dim": "#111319",
+            "secondary": "#4edea3",
+            "surface-bright": "#373940",
+            "tertiary": "#ffb95f",
+            "primary": "#c0c1ff",
+            "secondary-fixed-dim": "#4edea3",
+            "outline-variant": "#464554",
+            "tertiary-fixed": "#ffddb8",
+            "primary-fixed": "#e1e0ff",
+            "inverse-surface": "#e2e2eb",
+            "background": "#111319",
+            "on-primary-container": "#0d0096",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#2a1700",
+            "on-background": "#e2e2eb",
+            "tertiary-container": "#ca8100",
+            "error-container": "#93000a",
+            "surface-variant": "#33343b",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "on-secondary": "#003824",
+            "on-surface": "#e2e2eb",
+            "surface-container-highest": "#33343b",
+            "surface-container-low": "#191b22"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen pb-28">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-30 w-full bg-surface-container-low dark:bg-surface-container-low border-b border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 sm:px-8 py-4">
+<div class="flex items-center gap-8">
+<a class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface tracking-tight flex items-center gap-2.5" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block"></span>
+          Creative Studio Intake
+        </a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+<a class="text-primary dark:text-primary font-label-lg text-label-lg border-b-2 border-primary dark:border-primary pb-1 transition-colors duration-200 hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-high px-2 py-1 rounded-t" href="#">New Request</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg transition-colors duration-200 hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-high px-2 py-1 rounded" href="#">My Requests</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<span class="hidden sm:inline-block font-label-md text-label-md text-on-surface-variant">Amirul Hakim • Drama &amp; Programming</span>
+<img alt="Amirul Hakim profile avatar" class="w-9 h-9 rounded-full object-cover border border-outline-variant bg-surface-container" data-alt="Portrait headshot of Amirul Hakim, a Southeast Asian broadcast drama producer in his early thirties, wearing a smart-casual dark charcoal crewneck sweater in a dimly lit modern creative studio edit bay with subtle electric indigo ambient rim lighting, crisp editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVs3tYvSZs1-to_oVpOTdjmTTA2xj0y8xJZT35mc3WrmfhDxZmLdGzohCDyLw7tgBJLXIlYQZKNg4ovjYXDhLpf2mfgmbtcmJtmsYNVZBFcZbIdGjdihSas5A4RLU8OO_A2T-uug9dr3LCZbXA5hrUsobXh5ymxrqJDRYuuzqfw9BYDDe6_Y8j9qDvDxiQG4q7gBXMm5dUwC6y__zSqpl0oibXrziL6cYmhyVA72J7"/>
+</div>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="max-w-7xl mx-auto px-4 sm:px-8 pt-8">
+<!-- Horizontal 4-Step Progress Stepper -->
+<section aria-label="Intake Progress" class="mb-8">
+<!-- Desktop Stepper -->
+<div class="hidden md:flex items-center justify-between bg-surface-container-low border border-outline-variant rounded-xl px-6 py-4">
+<!-- Step 1: Completed -->
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-secondary/15 border border-secondary text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+<div>
+<p class="font-label-sm text-label-sm text-secondary">Completed</p>
+<p class="font-label-lg text-label-lg text-on-surface">1. Project &amp; Units</p>
+</div>
+</div>
+<div class="flex-1 h-px bg-secondary/40 mx-4"></div>
+<!-- Step 2: Completed -->
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-secondary/15 border border-secondary text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+<div>
+<p class="font-label-sm text-label-sm text-secondary">Completed</p>
+<p class="font-label-lg text-label-lg text-on-surface">2. Scope &amp; Assets</p>
+</div>
+</div>
+<div class="flex-1 h-px bg-primary/40 mx-4"></div>
+<!-- Step 3: Active -->
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center justify-center shadow-[0_0_16px_rgba(128,131,255,0.45)]">
+            3
+          </span>
+<div>
+<p class="font-label-sm text-label-sm text-primary">In Progress</p>
+<p class="font-label-lg text-label-lg text-on-surface">3. Smart Timeline</p>
+</div>
+</div>
+<div class="flex-1 h-px bg-outline-variant mx-4"></div>
+<!-- Step 4: Upcoming -->
+<div class="flex items-center gap-3 opacity-60">
+<span class="w-7 h-7 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md flex items-center justify-center">
+            4
+          </span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Upcoming</p>
+<p class="font-label-lg text-label-lg text-on-surface-variant">4. Review &amp; Submit</p>
+</div>
+</div>
+</div>
+<!-- Mobile Compact Stepper -->
+<div class="md:hidden bg-surface-container-low border border-outline-variant rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-lg text-label-lg text-on-surface">3. Smart Timeline</span>
+<span class="font-label-sm text-label-sm text-primary bg-primary/15 px-2.5 py-0.5 rounded-full">Step 3 of 4</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-primary-container rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Page Title -->
+<div class="mb-6">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
+        Smart Timeline &amp; Lead Time Breakdown
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+        Calculated from your selected creative units, production dependencies, and current studio capacity.
+      </p>
+</div>
+<!-- 12-Column Asymmetric Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column (7 cols): Hero Delivery Card + Itemized Breakdown -->
+<div class="lg:col-span-7 space-y-6">
+<!-- 1) Highlighted Hero Card with Emerald (#10B981 / secondary) Accent -->
+<section class="bg-surface-container border border-secondary/40 rounded-xl p-6 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-secondary"></div>
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+              Earliest Realistic Delivery Date
+            </div>
+<span class="font-label-md text-label-md text-on-surface-variant">Excludes weekends &amp; public holidays</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">
+            Monday, 11 Jan 2027 — <span class="text-secondary">17 Working Days</span>
+</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+            This baseline guarantees full QA, broadcast compliance checks, and buffer for your selected OAP Promo Editor vendor and Key Visual creation.
+          </p>
+</section>
+<!-- 2) Transparent Itemized Breakdown List -->
+<section class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Lead Time Breakdown</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Transparent calculation of every production modifier</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-high px-3 py-1 rounded-full border border-outline-variant">
+              4 Factors
+            </span>
+</div>
+<ul class="divide-y divide-outline-variant">
+<!-- Item 1: Base -->
+<li class="px-6 py-4 flex items-center justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Selected Units base</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Standard studio turnaround for Drama &amp; Programming promo package</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface whitespace-nowrap">+7 days</span>
+</li>
+<!-- Item 2: Location Shooting -->
+<li class="px-6 py-4 flex items-center justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-tertiary/10 border border-tertiary/30 flex items-center justify-center text-tertiary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<p class="font-label-lg text-label-lg text-on-surface">Location Shooting</p>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm">Lead-Time Added</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">On-site crew scheduling, permits, and raw footage ingest</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-tertiary whitespace-nowrap">+5 days</span>
+</li>
+<!-- Item 3: Vendor - Promo Editor for OAP -->
+<li class="px-6 py-4 flex items-center justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-tertiary/10 border border-tertiary/30 flex items-center justify-center text-tertiary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">movie_edit</span>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<p class="font-label-lg text-label-lg text-on-surface">Vendor - Promo Editor for OAP</p>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm">Lead-Time Added</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">External post-production vendor booking &amp; offline/online cut</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-tertiary whitespace-nowrap">+3 days</span>
+</li>
+<!-- Item 4: Missing KV Creation -->
+<li class="px-6 py-4 flex items-center justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-tertiary/10 border border-tertiary/30 flex items-center justify-center text-tertiary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<p class="font-label-lg text-label-lg text-on-surface">Missing KV Creation</p>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm">Lead-Time Added</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Master Key Visual design required before motion graphics adaptation</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-tertiary whitespace-nowrap">+2 days</span>
+</li>
+</ul>
+<!-- Total Footer Row -->
+<div class="px-6 py-4 bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Total Calculated Lead Time</span>
+<span class="font-headline-sm text-headline-sm text-secondary">17 Working Days</span>
+</div>
+</section>
+</div>
+<!-- Right Column (5 cols): Interactive Calendar Picker for January 2027 -->
+<aside class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-xl p-6">
+<div class="flex items-center justify-between mb-5">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Select Target Delivery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">January 2027</p>
+</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Previous month disabled" class="w-8 h-8 rounded-lg border border-outline-variant text-on-surface-variant/40 flex items-center justify-center cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button aria-label="Next month" class="w-8 h-8 rounded-lg border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Weekday Headers -->
+<div class="grid grid-cols-7 gap-1.5 text-center mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant py-1">Mon</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant py-1">Tue</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant py-1">Wed</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant py-1">Thu</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant py-1">Fri</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant py-1">Sat</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant py-1">Sun</span>
+</div>
+<!-- Calendar Grid: Jan 1, 2027 is Friday -->
+<div class="grid grid-cols-7 gap-1.5" id="calendar-grid">
+<!-- Empty leading cells for Mon-Thu -->
+<div class="h-11"></div>
+<div class="h-11"></div>
+<div class="h-11"></div>
+<div class="h-11"></div>
+<!-- Locked Dates: Jan 1 - Jan 10 -->
+<button class="h-11 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/40 text-on-surface-variant/40 flex flex-col items-center justify-center cursor-not-allowed" disabled="" title="Locked: Before earliest realistic delivery" type="button">
+<span class="font-label-md text-label-md leading-none">1</span>
+<span class="material-symbols-outlined text-[11px] mt-0.5">lock</span>
+</button>
+<button class="h-11 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/40 text-on-surface-variant/40 flex flex-col items-center justify-center cursor-not-allowed" disabled="" title="Locked: Before earliest realistic delivery" type="button">
+<span class="font-label-md text-label-md leading-none">2</span>
+<span class="material-symbols-outlined text-[11px] mt-0.5">lock</span>
+</button>
+<button class="h-11 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/40 text-on-surface-variant/40 flex flex-col items-center justify-center cursor-not-allowed" disabled="" title="Locked: Before earliest realistic delivery" type="button">
+<span class="font-label-md text-label-md leading-none">3</span>
+<span class="material-symbols-outlined text-[11px] mt-0.5">lock</span>
+</button>
+<button class="h-11 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/40 text-on-surface-variant/40 flex flex-col items-center justify-center cursor-not-allowed" disabled="" title="Locked: Before earliest realistic delivery" type="button">
+<span class="font-label-md text-label-md leading-none">4</span>
+<span class="material-symbols-outlined text-[11px] mt-0.5">lock</span>
+</button>
+<button class="h-11 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/40 text-on-surface-variant/40 flex flex-col items-center justify-center cursor-not-allowed" disabled="" title="Locked: Before earliest realistic delivery" type="button">
+<span class="font-label-md text-label-md leading-none">5</span>
+<span class="material-symbols-outlined text-[11px] mt-0.5">lock</span>
+</button>
+<button class="h-11 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/40 text-on-surface-variant/40 flex flex-col items-center justify-center cursor-not-allowed" disabled="" title="Locked: Before earliest realistic delivery" type="button">
+<span class="font-label-md text-label-md leading-none">6</span>
+<span class="material-symbols-outlined text-[11px] mt-0.5">lock</span>
+</button>
+<button class="h-11 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/40 text-on-surface-variant/40 flex flex-col items-center justify-center cursor-not-allowed" disabled="" title="Locked: Before earliest realistic delivery" type="button">
+<span class="font-label-md text-label-md leading-none">7</span>
+<span class="material-symbols-outlined text-[11px] mt-0.5">lock</span>
+</button>
+<button class="h-11 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/40 text-on-surface-variant/40 flex flex-col items-center justify-center cursor-not-allowed" disabled="" title="Locked: Before earliest realistic delivery" type="button">
+<span class="font-label-md text-label-md leading-none">8</span>
+<span class="material-symbols-outlined text-[11px] mt-0.5">lock</span>
+</button>
+<button class="h-11 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/40 text-on-surface-variant/40 flex flex-col items-center justify-center cursor-not-allowed" disabled="" title="Locked: Before earliest realistic delivery" type="button">
+<span class="font-label-md text-label-md leading-none">9</span>
+<span class="material-symbols-outlined text-[11px] mt-0.5">lock</span>
+</button>
+<button class="h-11 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/40 text-on-surface-variant/40 flex flex-col items-center justify-center cursor-not-allowed" disabled="" title="Locked: Before earliest realistic delivery" type="button">
+<span class="font-label-md text-label-md leading-none">10</span>
+<span class="material-symbols-outlined text-[11px] mt-0.5">lock</span>
+</button>
+<!-- Earliest Selectable Date: Jan 11, 2027 (Highlighted & Selected by default) -->
+<button class="calendar-day h-11 rounded-lg bg-secondary/20 border-2 border-secondary text-secondary font-label-lg text-label-lg flex flex-col items-center justify-center transition-all" data-date="11" type="button">
+<span>11</span>
+</button>
+<!-- Selectable Dates: Jan 12 - Jan 31 -->
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="12" type="button">12</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="13" type="button">13</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="14" type="button">14</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="15" type="button">15</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface-variant hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="16" type="button">16</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface-variant hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="17" type="button">17</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="18" type="button">18</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="19" type="button">19</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="20" type="button">20</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="21" type="button">21</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="22" type="button">22</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface-variant hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="23" type="button">23</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface-variant hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="24" type="button">24</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="25" type="button">25</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="26" type="button">26</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="27" type="button">27</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="28" type="button">28</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="29" type="button">29</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface-variant hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="30" type="button">30</button>
+<button class="calendar-day h-11 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface-variant hover:border-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center justify-center transition-colors" data-date="31" type="button">31</button>
+</div>
+<!-- Legend & Selected Date Readout -->
+<div class="mt-5 pt-4 border-t border-outline-variant space-y-3">
+<div class="flex items-center justify-between text-label-md font-label-md">
+<span class="text-on-surface-variant">Selected Delivery:</span>
+<span class="text-secondary font-label-lg text-label-lg" id="selected-date-label">Monday, 11 Jan 2027</span>
+</div>
+<div class="flex flex-wrap items-center gap-4 font-label-sm text-label-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span>
+              Earliest Available
+            </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+              Locked (&lt; 17 Days)
+            </span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Sticky Bottom Glassmorphic Action Bar -->
+<footer class="fixed bottom-0 inset-x-0 z-40 bg-surface-container-low/80 backdrop-blur-md border-t border-outline-variant">
+<div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
+<button class="px-4 py-2.5 rounded-lg border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-lg text-label-lg inline-flex items-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        Back
+      </button>
+<button class="px-6 py-2.5 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-lg text-label-lg inline-flex items-center gap-2 transition-colors shadow-[0_0_20px_rgba(128,131,255,0.25)]" type="button">
+        Review Complete Brief
+        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</footer>
+<script>
+    (function () {
+      const days = document.querySelectorAll('.calendar-day');
+      const label = document.getElementById('selected-date-label');
+      const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+      days.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          days.forEach((d) => {
+            d.classList.remove('bg-secondary/20', 'border-2', 'border-secondary', 'text-secondary', 'bg-primary-container/25', 'border-primary', 'text-primary');
+            d.classList.add('bg-surface-container-low', 'border', 'border-outline-variant', 'text-on-surface');
+          });
+
+          const dayNum = parseInt(btn.getAttribute('data-date'), 10);
+          if (dayNum === 11) {
+            btn.classList.remove('bg-surface-container-low', 'border', 'border-outline-variant', 'text-on-surface');
+            btn.classList.add('bg-secondary/20', 'border-2', 'border-secondary', 'text-secondary');
+          } else {
+            btn.classList.remove('bg-surface-container-low', 'border', 'border-outline-variant', 'text-on-surface');
+            btn.classList.add('bg-primary-container/25', 'border-2', 'border-primary', 'text-primary');
+          }
+
+          const dateObj = new Date(2027, 0, dayNum);
+          const dayName = weekdays[dateObj.getDay()];
+          label.textContent = `${dayName}, ${dayNum} Jan 2027`;
+        });
+      });
+    })();
+  </script>
+</body></html>
