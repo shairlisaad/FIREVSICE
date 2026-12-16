@@ -48,7 +48,8 @@ Broadcast and promo production requests often get delayed when key inputs—such
 
 ## 3. Link (URL)
 
-- **Live Application:** [https://ais-pre-bffjpjecfci5pv3pvpjtwm-992068930601.asia-northeast1.run.app](https://ais-pre-bffjpjecfci5pv3pvpjtwm-992068930601.asia-northeast1.run.app)
+- **Development Preview URL:** [https://ais-dev-bffjpjecfci5pv3pvpjtwm-992068930601.asia-northeast1.run.app](https://ais-dev-bffjpjecfci5pv3pvpjtwm-992068930601.asia-northeast1.run.app)
+- **Shared App URL (active after publishing via Share in AI Studio):** [https://ais-pre-bffjpjecfci5pv3pvpjtwm-992068930601.asia-northeast1.run.app](https://ais-pre-bffjpjecfci5pv3pvpjtwm-992068930601.asia-northeast1.run.app)
 
 ---
 
