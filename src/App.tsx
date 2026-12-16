@@ -1,3 +1,4 @@
+import { User, onAuthStateChanged } from 'firebase/auth';
 import { useEffect, useState } from 'react';
 import { IntakeStepper } from './components/IntakeStepper';
 import { LoginScreen } from './components/LoginScreen';
@@ -8,7 +9,6 @@ import { Step3SmartTimeline } from './components/Step3SmartTimeline';
 import { Step4FinalReview } from './components/Step4FinalReview';
 import { TopNav } from './components/TopNav';
 import {
-  INITIAL_REQUESTS,
   STAFF_PROFILE,
   UNIT_MAP,
   calculateLeadTime,
@@ -17,6 +17,18 @@ import {
   formatShortDeliveryDate,
 } from './data/studioData';
 import {
+  auth,
+  createRequestInFirestore,
+  deleteDraftFromFirestore,
+  ensureUserProfile,
+  loadDraftFromFirestore,
+  saveDraftToFirestore,
+  seedSampleRequestsForUser,
+  signOutFromStudio,
+  subscribeUserRequests,
+  updateRequestStatusInFirestore,
+} from './firebase';
+import {
   CreativeUnitId,
   IntakeDraft,
   RequestStatus,
@@ -24,92 +36,112 @@ import {
   SubmittedRequest,
 } from './types/studio';
 
-const STORAGE_KEYS = {
-  AUTH: 'csi_authenticated_email_v1',
-  DRAFT: 'csi_active_draft_v1',
-  REQUESTS: 'csi_submitted_requests_v1',
-};
-
-function loadInitialRequests(): SubmittedRequest[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.REQUESTS);
-    if (raw) {
-      const parsed = JSON.parse(raw) as SubmittedRequest[];
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    }
-  } catch {
-    // Fallback to initial requests
-  }
-  return INITIAL_REQUESTS;
-}
-
-function loadInitialDraft(): IntakeDraft {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.DRAFT);
-    if (raw) {
-      const parsed = JSON.parse(raw) as IntakeDraft;
-      if (parsed && Array.isArray(parsed.selectedUnits)) return parsed;
-    }
-  } catch {
-    // Fallback to default pre-populated draft
-  }
-  return createDefaultDraft();
-}
-
 export default function App() {
-  const [signedInEmail, setSignedInEmail] = useState<string | null>(() => {
-    try {
-      return localStorage.getItem(STORAGE_KEYS.AUTH);
-    } catch {
-      return null;
-    }
-  });
+  const [authReady, setAuthReady] = useState(false);
+  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
 
   const [activeTab, setActiveTab] = useState<'intake' | 'requests'>('intake');
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
-  const [draft, setDraft] = useState<IntakeDraft>(loadInitialDraft);
-  const [requests, setRequests] = useState<SubmittedRequest[]>(loadInitialRequests);
+  const [draft, setDraft] = useState<IntakeDraft>(() => createDefaultDraft());
+  const [requests, setRequests] = useState<SubmittedRequest[]>([]);
+  const [loadingRequests, setLoadingRequests] = useState(true);
   const [justSubmitted, setJustSubmitted] = useState<SubmittedRequest | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [asyncError, setAsyncError] = useState<Error | null>(null);
+
+  if (asyncError) {
+    throw asyncError;
+  }
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(requests));
-    } catch {
-      // Ignore storage quota errors
+    const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+      setFirebaseUser(user);
+      setAuthReady(true);
+    });
+    return unsubscribeAuth;
+  }, []);
+
+  const uid = firebaseUser?.uid ?? null;
+
+  useEffect(() => {
+    if (!authReady || !firebaseUser || !uid) {
+      setRequests([]);
+      setLoadingRequests(false);
+      return;
     }
-  }, [requests]);
+
+    let cancelled = false;
+    setLoadingRequests(true);
+
+    ensureUserProfile(firebaseUser).catch((err) => {
+      if (!cancelled) setAsyncError(err instanceof Error ? err : new Error(String(err)));
+    });
+
+    loadDraftFromFirestore(uid)
+      .then((savedDraft) => {
+        if (!cancelled && savedDraft) {
+          setDraft(savedDraft);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) setAsyncError(err instanceof Error ? err : new Error(String(err)));
+      });
+
+    const unsubscribeRequests = subscribeUserRequests(
+      firebaseUser,
+      (items) => {
+        if (!cancelled) {
+          setRequests(items);
+          setLoadingRequests(false);
+        }
+      },
+      (err) => {
+        if (!cancelled) {
+          setLoadingRequests(false);
+          setAsyncError(err instanceof Error ? err : new Error(String(err)));
+        }
+      },
+    );
+
+    return () => {
+      cancelled = true;
+      unsubscribeRequests();
+    };
+  }, [authReady, firebaseUser, uid]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
     window.setTimeout(() => {
       setToastMessage((curr) => (curr === msg ? null : curr));
-    }, 3000);
+    }, 3200);
   };
+
+  const derivedName =
+    firebaseUser?.displayName ||
+    firebaseUser?.email?.split('@')[0] ||
+    STAFF_PROFILE.name;
+  const derivedInitials = derivedName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || '')
+    .join('') || STAFF_PROFILE.initials;
 
   const staff: StaffProfile = {
-    ...STAFF_PROFILE,
-    email: signedInEmail || STAFF_PROFILE.email,
+    name: derivedName,
+    initials: derivedInitials,
+    department: STAFF_PROFILE.department,
+    email: firebaseUser?.email || STAFF_PROFILE.email,
+    avatarUrl: firebaseUser?.photoURL || STAFF_PROFILE.avatarUrl,
   };
 
-  const handleLoginSuccess = (email: string) => {
-    setSignedInEmail(email);
-    try {
-      localStorage.setItem(STORAGE_KEYS.AUTH, email);
-    } catch {
-      // Ignore
-    }
+  const handleSignOut = async () => {
+    await signOutFromStudio();
+    setDraft(createDefaultDraft());
+    setRequests([]);
+    setJustSubmitted(null);
     setActiveTab('intake');
     setStep(1);
-  };
-
-  const handleSignOut = () => {
-    setSignedInEmail(null);
-    try {
-      localStorage.removeItem(STORAGE_KEYS.AUTH);
-    } catch {
-      // Ignore
-    }
   };
 
   const handleToggleUnit = (unitId: CreativeUnitId) => {
@@ -126,23 +158,24 @@ export default function App() {
     });
   };
 
-  const handleSaveDraft = () => {
+  const handleSaveDraft = async () => {
+    if (!uid) return;
     try {
-      localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(draft));
-      showToast('Draft saved to your studio workspace.');
-    } catch {
-      showToast('Draft updated for this session.');
+      await saveDraftToFirestore(uid, draft);
+      showToast('Draft saved to Firestore.');
+    } catch (err) {
+      setAsyncError(err instanceof Error ? err : new Error(String(err)));
     }
   };
 
-  const handleSubmitRequest = () => {
+  const handleSubmitRequest = async () => {
+    if (!uid) return;
     const leadCalc = calculateLeadTime(draft);
     const deliveryIso =
       draft.selectedDeliveryDateIso && draft.selectedDeliveryDateIso >= leadCalc.earliestDateIso
         ? draft.selectedDeliveryDateIso
         : leadCalc.earliestDateIso;
 
-    // Next sequential ID starting at #CS-2026-084
     const maxNumeric = requests.reduce((max, r) => {
       const match = r.id.match(/(\d+)$/);
       const num = match ? parseInt(match[1], 10) : 0;
@@ -168,17 +201,17 @@ export default function App() {
       draftSnapshot: draft,
     };
 
-    setRequests((prev) => [newRequest, ...prev]);
-    setJustSubmitted(newRequest);
-    setActiveTab('requests');
-    setStep(1);
-    setDraft(createEmptyDraft());
     try {
-      localStorage.removeItem(STORAGE_KEYS.DRAFT);
-    } catch {
-      // Ignore
+      const saved = await createRequestInFirestore(uid, newRequest);
+      await deleteDraftFromFirestore(uid);
+      setJustSubmitted(saved);
+      setActiveTab('requests');
+      setStep(1);
+      setDraft(createEmptyDraft());
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      setAsyncError(err instanceof Error ? err : new Error(String(err)));
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleStartNewRequest = () => {
@@ -189,10 +222,24 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleUpdateRequestStatus = (requestId: string, nextStatus: RequestStatus) => {
-    setRequests((prev) =>
-      prev.map((r) => (r.id === requestId ? { ...r, status: nextStatus } : r)),
-    );
+  const handleUpdateRequestStatus = async (req: SubmittedRequest, nextStatus: RequestStatus) => {
+    if (!req.docId) return;
+    try {
+      await updateRequestStatusInFirestore(req.docId, nextStatus);
+      showToast(`Status updated to ${nextStatus}.`);
+    } catch (err) {
+      setAsyncError(err instanceof Error ? err : new Error(String(err)));
+    }
+  };
+
+  const handleLoadSampleBriefs = async () => {
+    if (!firebaseUser) return;
+    try {
+      await seedSampleRequestsForUser(firebaseUser);
+      showToast('Sample broadcast briefs added to your workspace.');
+    } catch (err) {
+      setAsyncError(err instanceof Error ? err : new Error(String(err)));
+    }
   };
 
   const goToStep = (targetStep: 1 | 2 | 3 | 4) => {
@@ -200,8 +247,21 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  if (!signedInEmail) {
-    return <LoginScreen onLoginSuccess={handleLoginSuccess} />;
+  if (!authReady) {
+    return (
+      <div className="min-h-screen bg-surface-container-lowest text-on-surface flex items-center justify-center">
+        <div className="flex items-center gap-3 text-[14px] text-on-surface-variant">
+          <span className="material-symbols-outlined animate-spin text-primary">
+            progress_activity
+          </span>
+          <span>Initializing Studio Portal...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (!firebaseUser) {
+    return <LoginScreen />;
   }
 
   return (
@@ -272,15 +332,16 @@ export default function App() {
         ) : (
           <RequestsDashboard
             requests={requests}
+            loadingRequests={loadingRequests}
             justSubmittedRequest={justSubmitted}
             onStartNewRequest={handleStartNewRequest}
+            onLoadSamples={handleLoadSampleBriefs}
             onDismissBanner={() => setJustSubmitted(null)}
             onUpdateStatus={handleUpdateRequestStatus}
           />
         )}
       </main>
 
-      {/* Non-intrusive Toast Notification */}
       {toastMessage && (
         <div
           role="status"

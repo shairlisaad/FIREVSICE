@@ -1,35 +1,27 @@
 import React, { useState } from 'react';
-import { STAFF_PROFILE } from '../data/studioData';
+import { signInWithGoogle } from '../firebase';
 
-interface LoginScreenProps {
-  onLoginSuccess: (email: string) => void;
-}
-
-export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
-  const [email, setEmail] = useState(STAFF_PROFILE.email);
-  const [password, setPassword] = useState('StudioPass2025!');
-  const [showPassword, setShowPassword] = useState(false);
+export const LoginScreen: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [showResetHelp, setShowResetHelp] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleGoogleSignIn = async () => {
     setErrorMsg(null);
-    const trimmedEmail = email.trim();
-    if (!trimmedEmail || !trimmedEmail.includes('@')) {
-      setErrorMsg('Please enter a valid staff email address.');
-      return;
-    }
-    if (!password.trim()) {
-      setErrorMsg('Please enter your studio portal password.');
-      return;
-    }
     setIsSubmitting(true);
-    window.setTimeout(() => {
+    try {
+      await signInWithGoogle();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unable to sign in with Google.';
+      if (msg.includes('popup-closed-by-user')) {
+        setErrorMsg('Sign-in popup was closed before completing authentication.');
+      } else if (msg.includes('popup-blocked')) {
+        setErrorMsg('Please allow popups for this site to complete Google Sign-In.');
+      } else {
+        setErrorMsg(msg);
+      }
+    } finally {
       setIsSubmitting(false);
-      onLoginSuccess(trimmedEmail);
-    }, 550);
+    }
   };
 
   return (
@@ -52,79 +44,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
             </p>
           </div>
 
-          <form className="space-y-5" onSubmit={handleSubmit} noValidate>
-            <div>
-              <label
-                className="block text-[12px] leading-[16px] tracking-[0.01em] font-medium text-on-surface-variant mb-2"
-                htmlFor="staffEmail"
-              >
-                Staff Email
-              </label>
-              <div className="relative">
-                <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-lg pointer-events-none">
-                  mail
-                </span>
-                <input
-                  autoComplete="email"
-                  className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-4 py-2.5 text-[14px] leading-[22px] text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-inverse-primary focus:border-inverse-primary transition-colors duration-200"
-                  id="staffEmail"
-                  name="email"
-                  required
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
+          <div className="space-y-5">
+            <div className="rounded-lg bg-surface-container border border-outline-variant p-4 text-[13px] leading-[20px] text-on-surface-variant">
+              Sign in with your Google workspace account to create creative briefs, save drafts to
+              the cloud, and track production SLAs across devices.
             </div>
-
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <label
-                  className="block text-[12px] leading-[16px] tracking-[0.01em] font-medium text-on-surface-variant"
-                  htmlFor="staffPassword"
-                >
-                  Password
-                </label>
-                <button
-                  type="button"
-                  onClick={() => setShowResetHelp((prev) => !prev)}
-                  className="text-[11px] leading-[16px] tracking-[0.04em] font-semibold text-primary hover:text-primary-fixed transition-colors duration-200"
-                >
-                  Forgot password?
-                </button>
-              </div>
-              <div className="relative">
-                <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-lg pointer-events-none">
-                  lock
-                </span>
-                <input
-                  autoComplete="current-password"
-                  className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-11 py-2.5 text-[14px] leading-[22px] text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-inverse-primary focus:border-inverse-primary transition-colors duration-200"
-                  id="staffPassword"
-                  name="password"
-                  required
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-                <button
-                  aria-label="Toggle password visibility"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors duration-200 p-1 rounded"
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                >
-                  <span className="material-symbols-outlined text-lg">
-                    {showPassword ? 'visibility_off' : 'visibility'}
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            {showResetHelp && (
-              <div className="rounded-lg bg-surface-container border border-outline-variant px-3.5 py-2.5 text-[12px] leading-[18px] text-on-surface-variant">
-                Use your Mediacorp SSO credentials or contact Broadcast IT Helpdesk (ext. 4410) to reset your studio portal password.
-              </div>
-            )}
 
             {errorMsg && (
               <div className="rounded-lg bg-error-container/40 border border-error/40 px-3.5 py-2.5 text-[12px] leading-[18px] text-error">
@@ -132,28 +56,33 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
               </div>
             )}
 
-            <div className="pt-2">
-              <button
-                className="w-full bg-inverse-primary hover:bg-primary-container text-on-surface hover:text-on-primary-container font-medium text-[14px] leading-[20px] py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-70"
-                disabled={isSubmitting}
-                type="submit"
-              >
-                {isSubmitting ? (
-                  <>
-                    <span className="material-symbols-outlined text-lg animate-spin">
-                      progress_activity
-                    </span>
-                    <span>Signing In...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Sign In to Studio Portal</span>
-                    <span className="material-symbols-outlined text-lg">arrow_forward</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </form>
+            <button
+              type="button"
+              disabled={isSubmitting}
+              onClick={handleGoogleSignIn}
+              className="w-full bg-inverse-primary hover:bg-primary-container text-on-surface hover:text-on-primary-container font-medium text-[14px] leading-[20px] py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-70"
+            >
+              {isSubmitting ? (
+                <>
+                  <span className="material-symbols-outlined text-lg animate-spin">
+                    progress_activity
+                  </span>
+                  <span>Connecting to Studio Portal...</span>
+                </>
+              ) : (
+                <>
+                  <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M21.35 11.1h-9.17v2.98h5.24c-.23 1.48-1.69 4.34-5.24 4.34-3.15 0-5.73-2.61-5.73-5.83s2.58-5.83 5.73-5.83c1.8 0 3 .77 3.69 1.43l2.51-2.42C16.77 4.26 14.68 3.3 12.18 3.3 7.1 3.3 3 7.4 3 12.5s4.1 9.2 9.18 9.2c5.3 0 8.82-3.72 8.82-8.96 0-.6-.07-1.06-.15-1.64Z"
+                    />
+                  </svg>
+                  <span>Sign In with Google</span>
+                  <span className="material-symbols-outlined text-lg">arrow_forward</span>
+                </>
+              )}
+            </button>
+          </div>
 
           <div className="mt-6 pt-5 border-t border-outline-variant flex items-center justify-between">
             <div className="flex items-center gap-2">

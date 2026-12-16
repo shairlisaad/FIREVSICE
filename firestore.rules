@@ -1,0 +1,334 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Primitives
+    // -------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'shairli2611@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'department', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'department', 'photoUrl', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.displayName is string
+        && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string
+        && data.email.size() >= 3 && data.email.size() <= 200
+        && data.department is string
+        && data.department.size() >= 1 && data.department.size() <= 120
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUnitSpecsMap(specs) {
+      return specs is map
+        && specs.keys().hasAll([
+          'oapDeliverables',
+          'promoEditor',
+          'audioSource',
+          'musicBudget',
+          'setFiles',
+          'setNotes',
+          'graphicDeliverables',
+          'graphicNotes',
+          'motionDeliverables',
+          'motionSpec',
+          'copyDeliverables',
+          'copyNotes'
+        ])
+        && specs.keys().hasOnly([
+          'oapDeliverables',
+          'promoEditor',
+          'audioSource',
+          'musicBudget',
+          'setFiles',
+          'setNotes',
+          'graphicDeliverables',
+          'graphicNotes',
+          'motionDeliverables',
+          'motionSpec',
+          'copyDeliverables',
+          'copyNotes'
+        ])
+        && specs.oapDeliverables is list && specs.oapDeliverables.size() <= 10
+        && specs.promoEditor in ['in-house', 'vendor']
+        && specs.audioSource in ['library', 'budget']
+        && specs.musicBudget is string && specs.musicBudget.size() <= 40
+        && specs.setFiles is list && specs.setFiles.size() <= 10
+        && specs.setNotes is string && specs.setNotes.size() <= 1000
+        && specs.graphicDeliverables is list && specs.graphicDeliverables.size() <= 10
+        && specs.graphicNotes is string && specs.graphicNotes.size() <= 500
+        && specs.motionDeliverables is list && specs.motionDeliverables.size() <= 10
+        && specs.motionSpec is string && specs.motionSpec.size() <= 200
+        && specs.copyDeliverables is list && specs.copyDeliverables.size() <= 10
+        && specs.copyNotes is string && specs.copyNotes.size() <= 500;
+    }
+
+    function isValidDraftSnapshotMap(snap) {
+      return snap is map
+        && snap.keys().hasAll([
+          'selectedUnits',
+          'projectTitle',
+          'synopsis',
+          'synopsisNotReady',
+          'shootingInvolved',
+          'rawFootage',
+          'rawFootageDate',
+          'kvAvailability',
+          'unitSpecs'
+        ])
+        && snap.keys().hasOnly([
+          'selectedUnits',
+          'projectTitle',
+          'synopsis',
+          'synopsisNotReady',
+          'shootingInvolved',
+          'rawFootage',
+          'rawFootageDate',
+          'kvAvailability',
+          'unitSpecs',
+          'selectedDeliveryDateIso'
+        ])
+        && snap.selectedUnits is list
+        && snap.selectedUnits.size() >= 1 && snap.selectedUnits.size() <= 6
+        && snap.selectedUnits.hasOnly(['copywriting', 'graphic_design', 'motion_design', 'oap_radio', 'audio', 'set_design'])
+        && snap.projectTitle is string && snap.projectTitle.size() <= 200
+        && snap.synopsis is string && snap.synopsis.size() <= 2000
+        && snap.synopsisNotReady is bool
+        && snap.shootingInvolved in ['Yes', 'No']
+        && snap.rawFootage in ['Available Now', 'Available by Date', 'N/A']
+        && snap.rawFootageDate is string && snap.rawFootageDate.size() <= 20
+        && snap.kvAvailability in ['Ready', 'Partial', 'Not Available']
+        && isValidUnitSpecsMap(snap.unitSpecs)
+        && (!('selectedDeliveryDateIso' in snap) || snap.selectedDeliveryDateIso == null || (snap.selectedDeliveryDateIso is string && snap.selectedDeliveryDateIso.size() <= 20));
+    }
+
+    function isValidIntakeDraft(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'selectedUnits',
+          'projectTitle',
+          'synopsis',
+          'synopsisNotReady',
+          'shootingInvolved',
+          'rawFootage',
+          'rawFootageDate',
+          'kvAvailability',
+          'unitSpecs',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'selectedUnits',
+          'projectTitle',
+          'synopsis',
+          'synopsisNotReady',
+          'shootingInvolved',
+          'rawFootage',
+          'rawFootageDate',
+          'kvAvailability',
+          'unitSpecs',
+          'selectedDeliveryDateIso',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.selectedUnits is list
+        && data.selectedUnits.size() <= 6
+        && data.selectedUnits.hasOnly(['copywriting', 'graphic_design', 'motion_design', 'oap_radio', 'audio', 'set_design'])
+        && data.projectTitle is string && data.projectTitle.size() <= 200
+        && data.synopsis is string && data.synopsis.size() <= 2000
+        && data.synopsisNotReady is bool
+        && data.shootingInvolved in ['Yes', 'No']
+        && data.rawFootage in ['Available Now', 'Available by Date', 'N/A']
+        && data.rawFootageDate is string && data.rawFootageDate.size() <= 20
+        && data.kvAvailability in ['Ready', 'Partial', 'Not Available']
+        && isValidUnitSpecsMap(data.unitSpecs)
+        && (!('selectedDeliveryDateIso' in data) || data.selectedDeliveryDateIso == null || (data.selectedDeliveryDateIso is string && data.selectedDeliveryDateIso.size() <= 20))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCreativeRequest(data) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'requesterName',
+          'requesterEmail',
+          'departmentLine',
+          'projectTitle',
+          'units',
+          'unitLabels',
+          'deliveryDateIso',
+          'deliveryDateFormatted',
+          'totalWorkingDays',
+          'baseSlaDays',
+          'status',
+          'submittedAtLabel',
+          'draftSnapshot',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'requesterName',
+          'requesterEmail',
+          'departmentLine',
+          'projectTitle',
+          'units',
+          'unitLabels',
+          'deliveryDateIso',
+          'deliveryDateFormatted',
+          'totalWorkingDays',
+          'baseSlaDays',
+          'status',
+          'submittedAtLabel',
+          'draftSnapshot',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id is string
+        && data.id.size() >= 5 && data.id.size() <= 32
+        && data.id.matches('^#CS-[0-9]{4}-[0-9]{3,5}$')
+        && data.ownerId is string
+        && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.requesterName is string && data.requesterName.size() >= 1 && data.requesterName.size() <= 120
+        && data.requesterEmail is string && data.requesterEmail.size() >= 3 && data.requesterEmail.size() <= 200
+        && data.departmentLine is string && data.departmentLine.size() >= 1 && data.departmentLine.size() <= 160
+        && data.projectTitle is string && data.projectTitle.size() >= 1 && data.projectTitle.size() <= 200
+        && data.units is list && data.units.size() >= 1 && data.units.size() <= 6
+        && data.units.hasOnly(['copywriting', 'graphic_design', 'motion_design', 'oap_radio', 'audio', 'set_design'])
+        && data.unitLabels is list && data.unitLabels.size() >= 1 && data.unitLabels.size() <= 6
+        && data.unitLabels[0] is string
+        && data.deliveryDateIso is string && data.deliveryDateIso.size() >= 8 && data.deliveryDateIso.size() <= 20
+        && data.deliveryDateFormatted is string && data.deliveryDateFormatted.size() >= 4 && data.deliveryDateFormatted.size() <= 40
+        && data.totalWorkingDays is number && data.totalWorkingDays >= 1 && data.totalWorkingDays <= 365
+        && data.baseSlaDays is number && data.baseSlaDays >= 1 && data.baseSlaDays <= 60
+        && data.status in ['Submitted', 'In Production']
+        && data.submittedAtLabel is string && data.submittedAtLabel.size() >= 4 && data.submittedAtLabel.size() <= 40
+        && isValidDraftSnapshotMap(data.draftSnapshot)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isOwner(adminId);
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'department', 'photoUrl', 'updatedAt']);
+    }
+
+    match /drafts/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidIntakeDraft(incoming(), userId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidIntakeDraft(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'selectedUnits',
+          'projectTitle',
+          'synopsis',
+          'synopsisNotReady',
+          'shootingInvolved',
+          'rawFootage',
+          'rawFootageDate',
+          'kvAvailability',
+          'unitSpecs',
+          'selectedDeliveryDateIso',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+
+    match /requests/{requestId} {
+      allow get: if isValidId(requestId) && isVerified() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(requestId)
+        && isVerified()
+        && isValidCreativeRequest(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'Submitted'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(requestId)
+        && isVerified()
+        && isValidCreativeRequest(incoming())
+        && (existing().ownerId == request.auth.uid || isAdmin())
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated staff profile information isolated per user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the staff member.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Staff full display name.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified staff email address.",
+          "maxLength": 200
+        },
+        "department": {
+          "type": "string",
+          "description": "Studio department name.",
+          "maxLength": 120
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Profile avatar URL.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "department", "createdAt", "updatedAt"]
+    },
+    "IntakeDraft": {
+      "title": "IntakeDraft",
+      "description": "In-progress creative intake brief saved per staff user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner UID matching request.auth.uid.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "selectedUnits": {
+          "type": "array",
+          "description": "Selected creative unit identifiers (max 6)."
+        },
+        "projectTitle": {
+          "type": "string",
+          "description": "Campaign or programme project title.",
+          "maxLength": 200
+        },
+        "synopsis": {
+          "type": "string",
+          "description": "Programme or drama synopsis.",
+          "maxLength": 2000
+        },
+        "synopsisNotReady": {
+          "type": "boolean",
+          "description": "Whether synopsis is pending."
+        },
+        "shootingInvolved": {
+          "type": "string",
+          "enum": ["Yes", "No"],
+          "description": "Whether location or studio shooting is required."
+        },
+        "rawFootage": {
+          "type": "string",
+          "enum": ["Available Now", "Available by Date", "N/A"],
+          "description": "Availability status of raw footage."
+        },
+        "rawFootageDate": {
+          "type": "string",
+          "description": "Expected raw footage ingest ISO date.",
+          "maxLength": 20
+        },
+        "kvAvailability": {
+          "type": "string",
+          "enum": ["Ready", "Partial", "Not Available"],
+          "description": "Availability status of Key Visual materials."
+        },
+        "unitSpecs": {
+          "type": "object",
+          "description": "Unit-specific deliverable selections, notes, and file metadata."
+        },
+        "selectedDeliveryDateIso": {
+          "type": "string",
+          "description": "Selected delivery ISO date or empty string.",
+          "maxLength": 20
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when draft was last saved."
+        }
+      },
+      "required": [
+        "ownerId",
+        "selectedUnits",
+        "projectTitle",
+        "synopsis",
+        "synopsisNotReady",
+        "shootingInvolved",
+        "rawFootage",
+        "rawFootageDate",
+        "kvAvailability",
+        "unitSpecs",
+        "updatedAt"
+      ]
+    },
+    "CreativeRequest": {
+      "title": "CreativeRequest",
+      "description": "Submitted creative studio production request with locked delivery SLA.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Human-readable studio request ID.",
+          "maxLength": 32,
+          "pattern": "^#CS-[0-9]{4}-[0-9]{3,5}$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Creator UID matching request.auth.uid.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "requesterName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "requesterEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "departmentLine": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "projectTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "units": {
+          "type": "array",
+          "description": "Selected creative unit IDs (1 to 6)."
+        },
+        "unitLabels": {
+          "type": "array",
+          "description": "Display labels for assigned creative units (1 to 6)."
+        },
+        "deliveryDateIso": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "deliveryDateFormatted": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "totalWorkingDays": {
+          "type": "number"
+        },
+        "baseSlaDays": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Submitted", "In Production"]
+        },
+        "submittedAtLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "draftSnapshot": {
+          "type": "object",
+          "description": "Immutable snapshot of the submitted brief specifications."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "requesterName",
+        "requesterEmail",
+        "departmentLine",
+        "projectTitle",
+        "units",
+        "unitLabels",
+        "deliveryDateIso",
+        "deliveryDateFormatted",
+        "totalWorkingDays",
+        "baseSlaDays",
+        "status",
+        "submittedAtLabel",
+        "draftSnapshot",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private staff profile documents keyed by Firebase Auth UID."
+    },
+    "/drafts/{userId}": {
+      "schema": { "$ref": "#/entities/IntakeDraft" },
+      "description": "Active creative brief draft document per staff user."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/CreativeRequest" },
+      "description": "Submitted creative production requests owned by staff requesters."
+    }
+  }
+}

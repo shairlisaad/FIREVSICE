@@ -78,6 +78,7 @@ export interface LeadTimeCalculation {
 export type RequestStatus = 'Submitted' | 'In Production';
 
 export interface SubmittedRequest {
+  docId?: string;
   id: string;
   projectTitle: string;
   departmentLine: string;

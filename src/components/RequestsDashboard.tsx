@@ -4,24 +4,29 @@ import { RequestStatus, SubmittedRequest } from '../types/studio';
 
 interface RequestsDashboardProps {
   requests: SubmittedRequest[];
+  loadingRequests: boolean;
   justSubmittedRequest: SubmittedRequest | null;
   onStartNewRequest: () => void;
+  onLoadSamples: () => Promise<void>;
   onDismissBanner: () => void;
-  onUpdateStatus: (requestId: string, nextStatus: RequestStatus) => void;
+  onUpdateStatus: (request: SubmittedRequest, nextStatus: RequestStatus) => void;
 }
 
 type StatusFilter = 'all' | 'Submitted' | 'In Production';
 
 export const RequestsDashboard: React.FC<RequestsDashboardProps> = ({
   requests,
+  loadingRequests,
   justSubmittedRequest,
   onStartNewRequest,
+  onLoadSamples,
   onDismissBanner,
   onUpdateStatus,
 }) => {
   const [filter, setFilter] = useState<StatusFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedRequest, setSelectedRequest] = useState<SubmittedRequest | null>(null);
+  const [seedingSamples, setSeedingSamples] = useState(false);
 
   const filteredRequests = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -38,6 +43,15 @@ export const RequestsDashboard: React.FC<RequestsDashboardProps> = ({
 
   const submittedCount = requests.filter((r) => r.status === 'Submitted').length;
   const inProdCount = requests.filter((r) => r.status === 'In Production').length;
+
+  const handleLoadSamplesClick = async () => {
+    setSeedingSamples(true);
+    try {
+      await onLoadSamples();
+    } finally {
+      setSeedingSamples(false);
+    }
+  };
 
   return (
     <div className="space-y-8">
@@ -72,9 +86,9 @@ export const RequestsDashboard: React.FC<RequestsDashboardProps> = ({
                   {justSubmittedRequest.projectTitle}
                 </h1>
                 <p className="text-[14px] leading-[22px] text-on-surface-variant max-w-3xl">
-                  Your production brief has been logged and routed to the assigned creative units.
-                  Production leads will review your deliverables and confirm kickoff milestones
-                  shortly.
+                  Your production brief has been logged to Firestore and routed to the assigned
+                  creative units. Production leads will review your deliverables and confirm kickoff
+                  milestones shortly.
                 </p>
               </div>
             </div>
@@ -199,15 +213,63 @@ export const RequestsDashboard: React.FC<RequestsDashboardProps> = ({
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant">
-              {filteredRequests.length === 0 ? (
+              {loadingRequests ? (
+                Array.from({ length: 3 }).map((_, idx) => (
+                  <tr key={`skeleton-${idx}`} className="animate-pulse">
+                    <td className="py-4 px-6">
+                      <div className="h-4 w-24 rounded bg-surface-container-high" />
+                    </td>
+                    <td className="py-4 px-6 space-y-2">
+                      <div className="h-4 w-64 rounded bg-surface-container-high" />
+                      <div className="h-3 w-40 rounded bg-surface-container" />
+                    </td>
+                    <td className="py-4 px-6">
+                      <div className="h-5 w-36 rounded-full bg-surface-container-high" />
+                    </td>
+                    <td className="py-4 px-6">
+                      <div className="h-4 w-24 rounded bg-surface-container-high" />
+                    </td>
+                    <td className="py-4 px-6 text-right">
+                      <div className="h-6 w-24 rounded-full bg-surface-container-high ml-auto" />
+                    </td>
+                  </tr>
+                ))
+              ) : filteredRequests.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-12 px-6 text-center">
-                    <p className="text-[14px] text-on-surface mb-1">
-                      No matching production requests found.
+                    <p className="text-[15px] font-medium text-on-surface mb-1">
+                      {requests.length === 0
+                        ? 'No creative requests submitted yet.'
+                        : 'No matching production requests found.'}
                     </p>
-                    <p className="text-[13px] text-on-surface-variant">
-                      Adjust your filter or start a new creative request.
+                    <p className="text-[13px] text-on-surface-variant mb-5">
+                      {requests.length === 0
+                        ? 'Start a new brief or load sample broadcast briefs to preview your dashboard.'
+                        : 'Adjust your filter or start a new creative request.'}
                     </p>
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                      <button
+                        type="button"
+                        onClick={onStartNewRequest}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-[13px] font-semibold hover:bg-primary transition-colors"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">add</span>
+                        <span>Start New Request</span>
+                      </button>
+                      {requests.length === 0 && (
+                        <button
+                          type="button"
+                          disabled={seedingSamples}
+                          onClick={handleLoadSamplesClick}
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant bg-surface-container text-on-surface text-[13px] font-medium hover:bg-surface-container-high transition-colors disabled:opacity-60"
+                        >
+                          <span className="material-symbols-outlined text-[16px]">dataset</span>
+                          <span>
+                            {seedingSamples ? 'Loading Samples...' : 'Load Sample Briefs'}
+                          </span>
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ) : (
@@ -217,7 +279,7 @@ export const RequestsDashboard: React.FC<RequestsDashboardProps> = ({
 
                   return (
                     <tr
-                      key={req.id}
+                      key={req.docId || req.id}
                       onClick={() => setSelectedRequest(req)}
                       className={`cursor-pointer transition-colors duration-150 ${
                         isNewlyConfirmed
@@ -337,7 +399,7 @@ export const RequestsDashboard: React.FC<RequestsDashboardProps> = ({
                 </div>
               </div>
 
-              {selectedRequest.draftSnapshot.synopsis && (
+              {selectedRequest.draftSnapshot?.synopsis && (
                 <div>
                   <p className="text-[12px] font-semibold text-on-surface-variant mb-1.5">
                     Programme Synopsis
@@ -358,15 +420,19 @@ export const RequestsDashboard: React.FC<RequestsDashboardProps> = ({
                       key={id}
                       className="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-[12px] text-on-surface"
                     >
-                      {UNIT_MAP[id].name}
+                      {UNIT_MAP[id]?.name || id}
                     </span>
                   ))}
-                  <span className="px-3 py-1 rounded-full bg-surface border border-outline-variant text-[12px] text-on-surface-variant">
-                    Shooting: {selectedRequest.draftSnapshot.shootingInvolved}
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-surface border border-outline-variant text-[12px] text-on-surface-variant">
-                    KV: {selectedRequest.draftSnapshot.kvAvailability}
-                  </span>
+                  {selectedRequest.draftSnapshot && (
+                    <>
+                      <span className="px-3 py-1 rounded-full bg-surface border border-outline-variant text-[12px] text-on-surface-variant">
+                        Shooting: {selectedRequest.draftSnapshot.shootingInvolved}
+                      </span>
+                      <span className="px-3 py-1 rounded-full bg-surface border border-outline-variant text-[12px] text-on-surface-variant">
+                        KV: {selectedRequest.draftSnapshot.kvAvailability}
+                      </span>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -379,7 +445,7 @@ export const RequestsDashboard: React.FC<RequestsDashboardProps> = ({
                     key={st}
                     type="button"
                     onClick={() => {
-                      onUpdateStatus(selectedRequest.id, st);
+                      onUpdateStatus(selectedRequest, st);
                       setSelectedRequest({ ...selectedRequest, status: st });
                     }}
                     className={`px-3 py-1 rounded-lg text-[12px] font-medium border transition-colors ${
