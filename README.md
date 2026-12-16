@@ -1,77 +1,80 @@
 # Creative Studio Intake
 
-Portal permohonan produksi kreatif untuk pasukan penyiaran dan media menguruskan tempahan unit kreatif, menyemak kesediaan bahan (*asset readiness*), mengira jangka masa siap secara automatik, dan memantau status permohonan dalam satu tempat.
+An internal broadcast and media production intake portal for scoping creative units, verifying asset readiness, calculating realistic turnaround timelines, and tracking production requests.
 
 ---
 
-## Pautan Aplikasi (Live Demo)
+## 1. Purpose
 
-Anda boleh terus mencuba aplikasi ini melalui pautan di bawah:
+Broadcast and promo production requests often get delayed when key inputs—such as Key Visuals (KV), location shoots, raw footage, or external promo editors—are missing or underestimated.
 
-- **Aplikasi:** [https://ais-pre-bffjpjecfci5pv3pvpjtwm-992068930601.asia-northeast1.run.app](https://ais-pre-bffjpjecfci5pv3pvpjtwm-992068930601.asia-northeast1.run.app)
-
-> **Log Masuk Demo:** Medan e-mel dan kata laluan sudah diisi secara automatik pada skrin log masuk (`amirul.hakim@mediacorp.com.my` / `StudioPass2025!`). Anda hanya perlu klik **Sign In to Studio Portal** untuk mula mencuba.
-
----
-
-## Apa Yang Aplikasi Ini Boleh Buat?
-
-1. **Log Masuk Staf**
-   - Skrin log masuk portal dalaman dengan fungsi lihat/sembunyi kata laluan (*show/hide password*) dan simpanan sesi log masuk.
-
-2. **Langkah 1 — Pilih Unit Kreatif (*Select Creative Units*)**
-   - Pilih satu atau lebih unit yang diperlukan untuk kempen (*Creative Copywriting*, *Graphic Design*, *Motion Design*, *OAP & Radio Ad*, *Audio Requirements*, *Set Design*).
-   - Jumlah hari asas (*base lead time*) dikira secara automatik berdasarkan unit yang paling lama tempoh siapnya.
-
-3. **Langkah 2 — Keperluan & Kesediaan Bahan (*Requirements & Readiness*)**
-   - Isi tajuk projek dan sinopsis program (atau tandakan jika sinopsis belum sedia).
-   - Nyatakan status kesediaan penggambaran (*Shooting*), rakaman mentah (*Raw Footage*), dan *Key Visual (KV)*.
-   - Tetapkan keperluan khusus bagi setiap unit yang dipilih, termasuk muat naik fail rujukan (*moodboard/floorplan*) dan bajet muzik.
-   - Panel **Live Requirement Summary** di sebelah kanan sentiasa mengemas kini anggaran masa siap secara langsung.
-
-4. **Langkah 3 — Garis Masa Pintar (*Smart Timeline*)**
-   - Paparan pecahan faktor yang menambah hari bekerja (contoh: lokasi penggambaran `+5 hari`, editor luar `+3 hari`, ketiadaan KV `+2 hari`).
-   - Kalendar interaktif yang mengunci tarikh lebih awal daripada tarikh siap realistik paling awal (*Earliest Realistic Delivery Date*), tidak termasuk hujung minggu.
-
-5. **Langkah 4 — Semakan Akhir (*Final Brief Review*)**
-   - Ringkasan lengkap semua maklumat projek, unit dipilih, status kesediaan, spesifikasi, dan tarikh siap yang dikunci.
-   - Butang **Edit** di setiap bahagian memudahkan pengguna membuat pembetulan sebelum hantar.
-
-6. **Pengesahan & Papan Pemuka (*Confirmation & My Requests*)**
-   - Setiap permohonan yang dihantar mendapat nombor ID unik (contoh: `#CS-2026-084`) dan disimpan ke dalam senarai **My Requests**.
-   - Menyokong carian, penapisan mengikut status (*All*, *Submitted*, *In Production*), serta paparan butiran penuh apabila baris jadual diklik.
-   - Draf dan senarai permohonan disimpan secara automatik dalam pelayar (`localStorage`).
+**Creative Studio Intake** solves this by:
+- Standardizing creative briefs across 6 studio units (*Creative Copywriting*, *Graphic Design*, *Motion Design*, *OAP & Radio Ad*, *Audio Requirements*, and *Set Design*).
+- Automatically calculating realistic working-day lead times based on selected units, shooting requirements, asset readiness, and external vendor usage.
+- Locking earliest achievable delivery dates on a calendar so producers and creative leads align on expectations before kickoff.
+- Persisting user profiles, saved drafts, and submitted briefs in **Firebase (Google Authentication & Cloud Firestore)** for real-time cross-session tracking.
 
 ---
 
-## Teknologi Yang Digunakan
+## 2. How to Use
+
+1. **Sign In**
+   - Open the portal and click **Sign In with Google** to authenticate with your Google account.
+
+2. **Step 1 — Select Creative Units**
+   - Click one or more creative unit cards needed for your campaign.
+   - The bottom bar automatically updates the base lead time from the longest selected unit.
+   - Click **Save Draft** at any time to store your progress in Firestore, or click **Continue to Requirements**.
+
+3. **Step 2 — Requirements & Readiness**
+   - Enter your **Project Title** and **Programme / Drama Synopsis** (or toggle **Synopsis Not Ready Yet**).
+   - Set **Shooting Involved**, **Raw Footage Availability**, and **Materials & Key Visual (KV) Availability**.
+   - Fill out deliverables, music budget, moodboard/floorplan uploads, or notes for each active unit.
+   - Watch the **Live Requirement Summary** sidebar update your estimated lead time in real time, then click **Calculate Realistic Timeline**.
+
+4. **Step 3 — Smart Timeline**
+   - Review the itemized **Lead Time Breakdown** showing how each factor contributes to the total working days.
+   - Use the interactive calendar to select your target delivery date (dates earlier than the earliest realistic delivery date are locked automatically), then click **Review Complete Brief**.
+
+5. **Step 4 — Final Brief Review**
+   - Verify all requester details, selected units, readiness statuses, unit specs, and locked delivery date. Use any **Edit** button to jump back and adjust a section.
+   - Click **Submit Creative Request** to log the brief.
+
+6. **Confirmation & My Requests Dashboard**
+   - After submission, you receive a confirmation banner with a unique request ID (e.g., `#CS-2026-084`) and locked delivery date.
+   - Use **My Requests** in the top navigation bar to search briefs, filter by **All**, **Submitted**, or **In Production**, click any row to view full details or update status, or load sample briefs when starting with an empty workspace.
+
+---
+
+## 3. Link (URL)
+
+- **Live Application:** [https://ais-pre-bffjpjecfci5pv3pvpjtwm-992068930601.asia-northeast1.run.app](https://ais-pre-bffjpjecfci5pv3pvpjtwm-992068930601.asia-northeast1.run.app)
+
+---
+
+## Tech Stack
 
 - **React 19** & **TypeScript**
-- **Vite**
-- **Tailwind CSS v4**
+- **Vite** & **Tailwind CSS v4**
+- **Firebase Authentication** (Google Sign-In) & **Cloud Firestore**
 - **Material Symbols** & **Plus Jakarta Sans / DM Sans**
 
 ---
 
-## Cara Jalankan Secara Tempatan (*Local Setup*)
+## Local Setup
 
-Pastikan anda sudah memasang **Node.js** (versi 18 ke atas), kemudian jalankan arahan berikut di terminal:
+Make sure **Node.js** (v18+) is installed, then run:
 
 ```bash
-# 1. Klon repositori ini
-git clone <url-repo-github-anda>
-cd <nama-folder-repo>
-
-# 2. Pasang semua pakej yang diperlukan
+git clone <your-github-repo-url>
+cd <your-repo-folder>
 npm install
-
-# 3. Jalankan pelayan pembangunan (development server)
 npm run dev
 ```
 
-Selepas itu, buka pelayar dan layari `http://localhost:3000`.
+Open `http://localhost:3000` in your browser.
 
-### Arahan Lain Yang Berguna
+### Useful Scripts
 
-- `npm run build` — Membina fail produksi ke dalam folder `dist/`
-- `npm run lint` — Menyemak ralat TypeScript (`tsc --noEmit`)
+- `npm run build` — Build production bundle into `dist/`
+- `npm run lint` — Run TypeScript type checking (`tsc --noEmit`)

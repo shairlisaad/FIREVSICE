@@ -179,7 +179,7 @@ export const Step2Requirements: React.FC<Step2RequirementsProps> = ({
                 className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 text-[14px] leading-[22px] text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all"
                 id="project-title"
                 type="text"
-                placeholder="e.g. Jejak Rindu — Ramadan Primetime Drama Launch"
+                placeholder="e.g. Harbor of Echoes — Primetime Drama Launch"
                 value={draft.projectTitle}
                 onChange={(e) => {
                   setTitleError(null);

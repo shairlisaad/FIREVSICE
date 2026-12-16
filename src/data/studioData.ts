@@ -26,7 +26,7 @@ export const CREATIVE_UNITS: CreativeUnitConfig[] = [
     icon: 'edit_note',
     specIcon: 'edit_note',
     specSubtitle: 'Campaign scripts, bilingual taglines, and VO copy',
-    deliverables: ['30s Promo Script', 'Bilingual Taglines (BM/EN)', 'Radio VO Copy'],
+    deliverables: ['30s Promo Script', 'Bilingual Taglines', 'Radio VO Copy'],
   },
   {
     id: 'graphic_design',
@@ -96,9 +96,9 @@ export const UNIT_MAP: Record<CreativeUnitId, CreativeUnitConfig> = CREATIVE_UNI
 export function createDefaultDraft(): IntakeDraft {
   return {
     selectedUnits: ['graphic_design', 'oap_radio', 'audio', 'set_design'],
-    projectTitle: 'Jejak Rindu — Ramadan Primetime Drama Launch',
+    projectTitle: 'Harbor of Echoes — Primetime Drama Launch',
     synopsis:
-      "A poignant 28-episode Ramadan family drama set in a coastal Terengganu boatyard, following an estranged son who returns home to save his late father's legacy.",
+      "A poignant 28-episode primetime family drama set in a coastal harbor boatyard, following an estranged son who returns home to save his late father's legacy.",
     synopsisNotReady: false,
     shootingInvolved: 'Yes',
     rawFootage: 'Available by Date',
@@ -108,7 +108,7 @@ export function createDefaultDraft(): IntakeDraft {
       oapDeliverables: ['30s On-Air Promo', '30s Radio Spot'],
       promoEditor: 'vendor',
       audioSource: 'budget',
-      musicBudget: 'RM 3,500',
+      musicBudget: '$3,500',
       setFiles: [
         {
           id: 'file-moodboard-1',
@@ -118,12 +118,12 @@ export function createDefaultDraft(): IntakeDraft {
         },
       ],
       setNotes:
-        'Weathered timber textures, warm tungsten lantern accents, and traditional Terengganu boatbuilding tools for promo shoot.',
+        'Weathered timber textures, warm tungsten lantern accents, and traditional coastal boatbuilding tools for promo shoot.',
       graphicDeliverables: ['Key Art Master', 'Social Media Toolkit'],
       graphicNotes: '16:9 broadcast title slate + 9:16 social cutdown kit.',
       motionDeliverables: ['5s Animated Bumper', 'Dynamic End-Board'],
       motionSpec: '1080p50 Broadcast ProRes 422 HQ',
-      copyDeliverables: ['30s Promo Script', 'Bilingual Taglines (BM/EN)'],
+      copyDeliverables: ['30s Promo Script', 'Bilingual Taglines'],
       copyNotes: 'Warm emotional hook for primetime family slot.',
     },
     selectedDeliveryDateIso: null,
@@ -144,7 +144,7 @@ export function createEmptyDraft(): IntakeDraft {
       oapDeliverables: ['30s On-Air Promo'],
       promoEditor: 'in-house',
       audioSource: 'library',
-      musicBudget: 'RM 2,000',
+      musicBudget: '$2,000',
       setFiles: [],
       setNotes: '',
       graphicDeliverables: ['Key Art Master'],
@@ -303,7 +303,7 @@ export function calculateLeadTime(draft: IntakeDraft): LeadTimeCalculation {
 export const INITIAL_REQUESTS: SubmittedRequest[] = [
   {
     id: '#CS-2026-079',
-    projectTitle: 'Senja Di Kuala Lumpur — Season 2 Promo',
+    projectTitle: 'Twilight in the City — Season 2 Promo',
     departmentLine: 'Drama & Programming · On-Air Promo',
     requesterName: STAFF_PROFILE.name,
     requesterEmail: STAFF_PROFILE.email,
@@ -318,7 +318,7 @@ export const INITIAL_REQUESTS: SubmittedRequest[] = [
     draftSnapshot: {
       ...createEmptyDraft(),
       selectedUnits: ['oap_radio', 'audio'],
-      projectTitle: 'Senja Di Kuala Lumpur — Season 2 Promo',
+      projectTitle: 'Twilight in the City — Season 2 Promo',
       synopsis: 'Season 2 primetime romantic drama launch campaign.',
       shootingInvolved: 'No',
       kvAvailability: 'Ready',
@@ -327,7 +327,7 @@ export const INITIAL_REQUESTS: SubmittedRequest[] = [
   },
   {
     id: '#CS-2026-074',
-    projectTitle: 'Anugerah Skrin 2026 — Red Carpet Stage & Key Art',
+    projectTitle: 'Screen Awards 2026 — Red Carpet Stage & Key Art',
     departmentLine: 'Special Events · Live Broadcast',
     requesterName: STAFF_PROFILE.name,
     requesterEmail: STAFF_PROFILE.email,
@@ -342,7 +342,7 @@ export const INITIAL_REQUESTS: SubmittedRequest[] = [
     draftSnapshot: {
       ...createEmptyDraft(),
       selectedUnits: ['set_design', 'graphic_design'],
-      projectTitle: 'Anugerah Skrin 2026 — Red Carpet Stage & Key Art',
+      projectTitle: 'Screen Awards 2026 — Red Carpet Stage & Key Art',
       synopsis: 'Annual broadcast awards gala red carpet staging and main broadcast key art.',
       shootingInvolved: 'Yes',
       kvAvailability: 'Ready',
@@ -351,7 +351,7 @@ export const INITIAL_REQUESTS: SubmittedRequest[] = [
   },
   {
     id: '#CS-2026-071',
-    projectTitle: 'Kopi & Skrip — Morning Talkshow Rebrand',
+    projectTitle: 'Morning Brew & Script — Talkshow Rebrand',
     departmentLine: 'Lifestyle & Talkshow · Studio Refresh',
     requesterName: STAFF_PROFILE.name,
     requesterEmail: STAFF_PROFILE.email,
@@ -366,7 +366,7 @@ export const INITIAL_REQUESTS: SubmittedRequest[] = [
     draftSnapshot: {
       ...createEmptyDraft(),
       selectedUnits: ['graphic_design', 'audio'],
-      projectTitle: 'Kopi & Skrip — Morning Talkshow Rebrand',
+      projectTitle: 'Morning Brew & Script — Talkshow Rebrand',
       synopsis: 'Morning talkshow visual identity refresh and acoustic theme sting.',
       shootingInvolved: 'No',
       kvAvailability: 'Not Available',
@@ -375,7 +375,7 @@ export const INITIAL_REQUESTS: SubmittedRequest[] = [
   },
   {
     id: '#CS-2026-068',
-    projectTitle: 'Wira Kota — Telemovie Teaser & Radio Spot',
+    projectTitle: 'City Guardian — Telemovie Teaser & Radio Spot',
     departmentLine: 'Drama & Programming · Weekend Special',
     requesterName: STAFF_PROFILE.name,
     requesterEmail: STAFF_PROFILE.email,
@@ -390,7 +390,7 @@ export const INITIAL_REQUESTS: SubmittedRequest[] = [
     draftSnapshot: {
       ...createEmptyDraft(),
       selectedUnits: ['oap_radio'],
-      projectTitle: 'Wira Kota — Telemovie Teaser & Radio Spot',
+      projectTitle: 'City Guardian — Telemovie Teaser & Radio Spot',
       synopsis: 'Weekend action telemovie broadcast trailer and commuter radio cutdown.',
       shootingInvolved: 'No',
       kvAvailability: 'Ready',
